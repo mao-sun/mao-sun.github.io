@@ -410,21 +410,79 @@ footer{
 
 /* ---------- 移动端 ---------- */
 @media (max-width:768px){
-    body{padding:8px;}
-    .toc{padding:16px 14px 18px;}
+    body{padding:8px;line-height:1.75;}
+
+    /* Hero：标题收紧不挤压，天际线与题字留足间距 */
+    header.hero{padding:26px 14px 0;}
+    header.hero h1{font-size:clamp(1.5rem,6.6vw,1.8rem);letter-spacing:1px;}
+    header.hero .subtitle{letter-spacing:2px;}
+    .hero-scene{margin-top:12px;}
+    .seal{font-size:1.02rem;top:12px;right:12px;}
+
+    /* 目录与 DAY 导航：点按高度达标 */
+    .toc{padding:18px 16px 20px;}
     .toc-sub{display:none;}
-    .volume{padding:22px 12px 26px;}
+    .toc-row{min-height:48px;padding:14px 8px;}
     .mobile-day-nav{margin:0 12px;}
+    .day-btn{min-height:44px;font-size:.88rem;display:flex;align-items:center;justify-content:center;}
+
+    /* 分卷与站点卡：内边距、间距、字号与行高 */
+    .volume{padding:24px 14px 28px;}
+    .route{font-size:.95rem;line-height:1.8;}
+    .stops{gap:16px;}
+    .stops-cd{gap:16px;}
     .stops-cq .stop.s1{margin-left:8px;}
     .stops-cq .stop.s2{margin-left:16px;}
     .stops-cq .stop.s3{margin-left:24px;}
-    .stop{padding:10px 11px;}
-    .stop-cd{padding:13px 13px;}
-    .time{min-width:58px;font-size:.88rem;}
-    .gongjian{padding:24px 12px 28px;}
-    .gongjian table{min-width:520px;}
-    .seal{font-size:1.02rem;top:12px;right:12px;}
-    .back-to-home{top:10px;left:10px;padding:6px 12px;font-size:.8rem;}
+    .stop{gap:14px;padding:16px;}
+    .stop-cd{padding:18px 16px;}
+    .time{min-width:58px;font-size:.92rem;padding:8px 4px;}
+    .place{line-height:1.4;}
+    .stop-body{line-height:1.65;}
+    .stop-sub{margin-top:5px;font-size:.86rem;line-height:1.6;}
+    .day-note{font-size:.95rem;line-height:1.8;padding:13px 15px;}
+
+    /* 卷间轨道带：不溢出，站牌文字不挤 */
+    .rail-band{margin:16px 0 6px;padding:10px 10px 12px;}
+    .rail-caps{font-size:.88rem;letter-spacing:4px;}
+
+    /* 共笺：行高与条目间距放大 */
+    .gongjian{padding:24px 12px 28px;line-height:1.75;}
+    .gj-sub{font-size:.88rem;}
+    .note{font-size:.9rem;line-height:1.8;}
+    .tips p{font-size:.92rem;line-height:1.8;margin-bottom:12px;}
+    .fcard li{font-size:.9rem;line-height:1.7;margin-bottom:8px;}
+    footer{font-size:.9rem;}
+
+    /* 共笺表格：取消最小宽，改为堆叠呈现，标签取自原表头原词 */
+    .gongjian .table-wrap{overflow-x:visible;}
+    .gongjian table{display:block;width:100%;min-width:0;font-size:.9rem;}
+    .gongjian table tbody{display:block;}
+    .gongjian table tr{display:block;padding:9px 2px;border-bottom:1px solid #E7E0CD;}
+    .gongjian table tr:last-child{border-bottom:none;}
+    .gongjian table tr:has(> th){display:none;}
+    .gongjian table td{display:block;border-bottom:none;padding:3px 10px;line-height:1.6;}
+    .gongjian table td::before{
+        display:block;font-size:.82rem;font-weight:600;
+        color:#A2967C;letter-spacing:1px;margin-bottom:1px;
+    }
+    .gongjian table td.cat{
+        background:#EFEAD7;border-radius:5px;
+        padding:5px 10px;margin-bottom:4px;white-space:normal;
+    }
+    .gj-inner > .table-wrap table td.cat::before{content:"类别";display:inline-block;margin:0 8px 0 0;}
+    .gj-inner > .table-wrap table tr:has(> td.cat) td:nth-child(2)::before{content:"事项";}
+    .gj-inner > .table-wrap table tr:has(> td.cat) td:nth-child(3)::before{content:"说明/注意事项";}
+    .gj-inner > .table-wrap table tr:not(:has(> td.cat)) td:nth-child(1)::before{content:"事项";}
+    .gj-inner > .table-wrap table tr:not(:has(> td.cat)) td:nth-child(2)::before{content:"说明/注意事项";}
+    .reservation-details table td:nth-child(1)::before{content:"景点名称";}
+    .reservation-details table td:nth-child(2)::before{content:"门票价格";}
+    .reservation-details table td:nth-child(3)::before{content:"预约要求";}
+    .reservation-details table td:nth-child(4)::before{content:"预约路径";}
+    .reservation-details table td:nth-child(5)::before{content:"闭馆/闭园时间";}
+    .reservation-details table td:nth-child(1){font-weight:700;font-size:.95rem;}
+
+    .back-to-home{top:10px;left:10px;padding:6px 12px;font-size:.84rem;}
     .back-to-home.scrolled span{display:none;}
     .back-to-top{bottom:15px;right:15px;width:40px;height:40px;}
 }

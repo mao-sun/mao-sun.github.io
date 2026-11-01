@@ -528,6 +528,17 @@
 
     /* ---------- 移动端 ---------- */
     @media (max-width: 768px) {
+        /* 返回上页：抬高可点区域至 44px 以上 */
+        .back-to-home { padding: 10px 18px; font-size: .9rem; }
+
+        /* Hero：标题放大、字距收紧，避免挤压 */
+        header.title-page { padding: 42px 18px 38px; }
+        header.title-page h1 { font-size: 1.8rem; letter-spacing: 2px; }
+        header.title-page .subtitle { font-size: .95rem; }
+        .title-verse { font-size: 1.05rem; letter-spacing: 3px; margin-top: 18px; }
+        .seal { width: 40px; height: 40px; font-size: .9rem; top: 14px; right: 14px; }
+
+        /* DAY 导航：可点高度 ≥44px */
         .mobile-day-nav {
             display: flex;
             justify-content: center;
@@ -545,13 +556,17 @@
         .day-btn {
             flex: 1;
             max-width: 160px;
-            padding: 9px 10px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
             background: transparent;
             border: 1px solid var(--brick);
             border-radius: 7px;
             font-family: 'Noto Serif SC', serif;
             font-weight: 700;
-            font-size: .92rem;
+            font-size: .95rem;
             color: var(--brick-deep);
             cursor: pointer;
             letter-spacing: 1px;
@@ -560,34 +575,111 @@
             background: var(--brick);
             color: #FBF7EC;
         }
-        .chapter { padding: 24px 18px 4px; }
-        .interleaf { padding: 22px 18px 24px; }
-        .interleaf ul { grid-template-columns: 1fr; }
-        .homeward { padding: 22px 18px 4px; }
-        .appendix-wrap { padding: 20px 14px 28px; }
-        .appendix { padding: 20px 14px 22px; }
-        .appendix th, .appendix td { padding: 9px 10px; font-size: .88rem; }
 
-        /* 路径线移到左缘，时间改为行内注 */
-        .stops::before { left: 9px; }
+        /* 章节与路线串：字号抬升 */
+        .chapter { padding: 24px 18px 4px; }
+        .route-string { font-size: .95rem; }
+        .field-legend { font-size: .8rem; }
+
+        /* 路径线移到左缘，时间改为行内注；站点间距与字号层级拉开 */
+        .stops::before { left: 9px; top: 18px; bottom: 18px; }
         .stop {
             grid-template-columns: 22px 1fr;
-            padding: 11px 0;
+            padding: 16px 0;
         }
         .stop .time-margin { display: none; }
         .stop .node { margin-top: 8px; }
         .stop .time-inline {
             display: block;
             font-family: 'Noto Serif SC', serif;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--brick);
+            letter-spacing: 1px;
+            line-height: 1.5;
+            margin-bottom: 2px;
+        }
+        .stop .place { font-size: 1.12rem; }
+        .stop .act { font-size: 1rem; line-height: 1.8; margin-top: 2px; }
+        .budget { font-size: .88rem; }
+        .stop .trans { font-size: .88rem; line-height: 1.65; margin-top: 3px; }
+
+        /* 途中插页：内边距与条目行距放大 */
+        .interleaf { padding: 24px 20px 26px; }
+        .interleaf::before { font-size: .75rem; }
+        .interleaf h3 { margin-bottom: 16px; }
+        .interleaf ul { grid-template-columns: 1fr; }
+        .interleaf li { font-size: 1rem; line-height: 1.75; padding: 6px 0 6px 18px; }
+        .interleaf li::before { top: 16px; }
+
+        /* 章末注脚 */
+        .endnotes { padding: 18px 16px 8px; margin-top: 22px; }
+        .endnotes::before { font-size: .75rem; }
+        .endnotes li { font-size: .95rem; padding: 5px 0 5px 16px; }
+        .endnote-note { font-size: .95rem; line-height: 1.8; padding: 12px 14px; }
+
+        /* 归途注脚 */
+        .homeward { padding: 22px 18px 4px; }
+        .homeward p { font-size: .97rem; margin-bottom: 12px; }
+
+        /* 行前笺 */
+        .appendix-wrap { padding: 20px 14px 28px; }
+        .appendix { padding: 20px 14px 22px; }
+        .appendix-sub { font-size: .82rem; }
+        .note { font-size: .95rem; line-height: 1.75; padding: 13px 14px; }
+        .reservation-details { padding: 14px 12px; }
+
+        /* 行前笺表格：去掉 560px min-width，改为堆叠卡片；表头行隐藏，字段标签由 ::before 给出（均为原表头词） */
+        .table-container { overflow-x: visible; }
+        .appendix table { min-width: 0; max-width: 100%; background: transparent; }
+        .appendix tbody, .appendix tr, .appendix td { display: block; }
+        .appendix table tr:first-child { display: none; }
+        .appendix tr {
+            border: 1px solid var(--line);
+            background: rgba(255,255,255,.35);
+            padding: 10px 14px 12px;
+            margin-bottom: 10px;
+        }
+        .appendix td {
+            border-bottom: none;
+            padding: 3px 0;
+            font-size: .95rem;
+            line-height: 1.65;
+        }
+        .appendix td::before { font-weight: 600; color: var(--brick-deep); }
+        /* 准备表：三列行首列（类别）作砖灰签；事项加粗；说明列带原表头词标签 */
+        .appendix > .table-container tr:has(> td:nth-child(3)) > td:nth-child(1) {
+            display: inline-block;
+            background: var(--brick);
+            color: #FBF7EC;
             font-size: .82rem;
             font-weight: 600;
-            color: var(--gold);
             letter-spacing: 1px;
-            line-height: 1.4;
+            border-radius: 4px;
+            padding: 2px 10px;
+            margin-bottom: 4px;
         }
-        .stop .place { font-size: 1.06rem; }
-        .seal { width: 40px; height: 40px; font-size: .9rem; top: 14px; right: 14px; }
-        header.title-page { padding: 38px 16px 34px; }
+        .appendix > .table-container tr:has(> td:nth-child(3)) > td:nth-child(2),
+        .appendix > .table-container tr:not(:has(> td:nth-child(3))) > td:nth-child(1) {
+            font-weight: 700;
+            color: var(--ink);
+            font-size: 1rem;
+        }
+        .appendix > .table-container td:last-child::before { content: "说明/注意事项："; }
+        /* 预约表：景点名作行首标题，其余字段带原表头词标签 */
+        .reservation-details td:nth-child(1) {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--brick-deep);
+            padding-bottom: 5px;
+        }
+        .reservation-details td:nth-child(2)::before { content: "门票价格："; }
+        .reservation-details td:nth-child(3)::before { content: "预约要求："; }
+        .reservation-details td:nth-child(4)::before { content: "预约路径："; }
+        .reservation-details td:nth-child(5)::before { content: "闭馆/闭园时间："; }
+
+        footer { font-size: .95rem; }
         .back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
     }
 </style>
