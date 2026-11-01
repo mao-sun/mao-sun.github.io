@@ -16,16 +16,15 @@
     --cq:#5B6B7A;
     --cq-dark:#3E5265;
     --cq-deep:#46586A;
-    --cq-bg:#E9EDEF;
     --brick:#A8543F;
     --brick-soft:#F0DDD3;
     --cd:#5F7A5E;
     --cd-dark:#4E6650;
-    --cd-bg:#F2EFE3;
     --tea:#B08D4F;
     --tea-soft:#EFE3C2;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
     font-family:'Noto Sans SC',sans-serif;
     background:var(--paper);
@@ -34,7 +33,7 @@ body{
     min-height:100vh;
     padding:14px;
 }
-h1,h2,.serif{font-family:'Noto Serif SC',serif;}
+h1,h2,h3,.serif{font-family:'Noto Serif SC',serif;}
 .container{
     max-width:1080px;
     margin:0 auto;
@@ -59,7 +58,6 @@ h1,h2,.serif{font-family:'Noto Serif SC',serif;}
     transition:all .3s ease;
 }
 .back-to-home:hover{background:var(--cq-dark);color:#F5F1E6;}
-.back-to-home svg{flex:none;}
 .back-to-top{
     position:fixed;bottom:20px;right:20px;z-index:1000;
     width:45px;height:45px;border-radius:50%;border:none;cursor:pointer;
@@ -72,12 +70,12 @@ h1,h2,.serif{font-family:'Noto Serif SC',serif;}
 .back-to-top.visible{opacity:1;transform:translateY(0);}
 .back-to-top:hover{background:var(--seal);}
 
-/* ---------- Hero：双城天际线 ---------- */
+/* ---------- Hero（收紧） ---------- */
 header.hero{
     position:relative;
     text-align:center;
-    padding:38px 20px 0;
-    background:linear-gradient(180deg,#EBEFEC 0%,#F2EFE6 55%,var(--paper) 100%);
+    padding:34px 20px 0;
+    background:linear-gradient(180deg,#EBEFEC 0%,#F2EFE6 58%,var(--paper) 100%);
     overflow:hidden;
 }
 header.hero h1{
@@ -85,268 +83,323 @@ header.hero h1{
     font-weight:900;letter-spacing:2px;color:var(--ink);
 }
 header.hero .subtitle{
-    margin-top:10px;
+    margin-top:9px;
     font-size:clamp(.92rem,2vw,1.08rem);
     color:var(--ink-soft);font-weight:300;letter-spacing:3px;
 }
 .seal{
-    position:absolute;top:20px;right:22px;
+    position:absolute;top:18px;right:20px;
     writing-mode:vertical-rl;
     background:var(--seal);color:#F7F1E3;
     font-family:'Noto Serif SC',serif;font-weight:700;
-    font-size:1.25rem;letter-spacing:5px;
+    font-size:1.2rem;letter-spacing:5px;
     padding:9px 5px 5px;border-radius:4px;
     border:2px solid #A93A2A;
-    box-shadow:inset 0 0 0 2px rgba(247,241,227,.75);
-    transform:rotate(2deg);
+    box-shadow:inset 0 0 0 1px rgba(247,241,227,.35);
 }
-.hero-scene{margin-top:16px;line-height:0;}
-.hero-scene svg{width:100%;height:auto;display:block;}
+.hero-scene{display:block;width:100%;height:auto;margin-top:16px;}
 .scene-caps{
     display:flex;justify-content:space-between;
-    padding:6px 12px 12px;
-    font-family:'Noto Serif SC',serif;
-    font-size:.85rem;letter-spacing:8px;color:var(--ink-soft);
+    padding:2px 6px 0;
+    font-family:'Noto Serif SC',serif;font-weight:700;letter-spacing:8px;
+    font-size:.95rem;color:var(--ink-soft);
 }
 
-/* ---------- 共有区 ---------- */
-.shared{padding:24px 26px 6px;}
-h2.sec-title{
-    font-size:clamp(1.25rem,2.5vw,1.55rem);font-weight:700;color:var(--ink);
-    padding-bottom:9px;margin-bottom:16px;
-    border-bottom:2px solid var(--ink);
-    position:relative;
+/* ---------- 卷首目录 ---------- */
+.toc{
+    padding:20px 26px 24px;
+    background:var(--paper);
+    border-top:1px dashed var(--line);
 }
-h2.sec-title::after{
-    content:"";position:absolute;left:0;bottom:-2px;
-    width:84px;height:2px;background:var(--seal);
-}
-.panel{
-    background:var(--paper-card);
-    border:1.5px solid var(--line);
-    border-radius:10px;
-    padding:18px;
-    margin-bottom:18px;
-}
-.table-wrap{overflow-x:auto;}
-table{width:100%;border-collapse:collapse;min-width:560px;}
-th,td{
-    padding:11px 14px;text-align:left;
-    border-bottom:1px solid #E7E0CC;
-    font-size:clamp(.88rem,1.4vw,.98rem);
-    vertical-align:top;
-}
-th{
-    background:#EFE9D8;color:var(--ink);font-weight:700;
-    font-family:'Noto Serif SC',serif;letter-spacing:1px;
-    border-bottom:2px solid var(--line);
-}
-td.cat{font-weight:700;color:var(--ink);white-space:nowrap;background:#FAF6EA;}
-tr:last-child td{border-bottom:none;}
-.reservation-link{
-    color:var(--cq-dark);font-weight:700;cursor:pointer;text-decoration:none;
-    border-bottom:1px dotted var(--cq-dark);
-}
-.reservation-link:hover{color:var(--brick);}
-.reservation-details{display:none;}
-.reservation-details h2{
-    font-size:1.15rem;font-weight:700;margin-bottom:12px;color:var(--ink);
-}
-.note{
-    background:#F1ECDD;border-left:4px solid var(--tea);
-    padding:13px 16px;border-radius:0 8px 8px 0;
-    font-size:clamp(.88rem,1.4vw,.98rem);
-    margin-bottom:18px;
-}
-.motto{padding:8px 10px 20px;text-align:center;}
-.weave{
-    height:10px;opacity:.45;border-radius:2px;
-    background:
-      repeating-linear-gradient(45deg,#B4A888 0 6px,transparent 6px 12px),
-      repeating-linear-gradient(-45deg,#B4A888 0 6px,transparent 6px 12px);
-}
-.motto-text{
+.toc-title{
+    text-align:center;
     font-family:'Noto Serif SC',serif;font-weight:700;
-    font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:8px;color:var(--ink);
-    padding:14px 0 12px;
+    font-size:1.05rem;letter-spacing:14px;text-indent:14px;
+    color:var(--ink);
+    margin-bottom:8px;
 }
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
-.fcard{
-    background:var(--paper-card);border:1px solid var(--line);border-radius:10px;
-    overflow:hidden;position:relative;
+.toc-title::before,.toc-title::after{
+    content:"";display:inline-block;vertical-align:middle;
+    width:52px;height:1px;background:var(--line);margin:0 14px;
 }
-.fcard::before{content:"";display:block;height:8px;
-    background:
-      repeating-linear-gradient(45deg,#C4B894 0 6px,rgba(0,0,0,0) 6px 12px),
-      repeating-linear-gradient(-45deg,#C4B894 0 6px,rgba(0,0,0,0) 6px 12px);
-    opacity:.55;
+.toc-row{
+    display:flex;align-items:center;gap:14px;
+    padding:13px 8px;
+    border-bottom:1px solid #E7E0CD;
+    text-decoration:none;color:var(--ink);
+    transition:background .25s;
 }
-.fcard-head{
-    text-align:center;font-family:'Noto Serif SC',serif;font-weight:700;
-    font-size:1.05rem;letter-spacing:3px;padding:11px 10px 4px;color:var(--ink);
+.toc-row:last-child{border-bottom:none;}
+.toc-row:hover{background:#F1ECDC;}
+.toc-badge{
+    flex:none;width:46px;height:46px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Serif SC',serif;font-weight:700;font-size:1.05rem;
+    color:#FBF7EC;
 }
-.fcard ul{list-style:none;padding:8px 16px 15px;}
-.fcard li{
-    position:relative;padding-left:18px;margin-bottom:8px;
-    font-size:clamp(.85rem,1.3vw,.95rem);
-}
-.fcard li::before{content:"•";position:absolute;left:2px;top:-2px;font-size:1.05rem;}
-.fcard.c-food li::before{color:var(--brick);}
-.fcard.c-sight li::before{color:var(--cq);}
-.fcard.c-culture li::before{color:var(--cd);}
-.tips{
-    background:var(--paper-card);border:1px solid var(--line);
-    border-left:5px solid var(--tea);border-radius:10px;
-    padding:18px 20px;margin-bottom:22px;
-}
-.tips h2{font-size:1.25rem;font-weight:700;margin-bottom:12px;color:var(--ink);}
-.tips p{margin-bottom:11px;padding-left:20px;position:relative;font-size:clamp(.9rem,1.4vw,1rem);line-height:1.7;}
-.tips p:last-child{margin-bottom:0;}
-.tips p::before{content:"•";position:absolute;left:2px;top:-4px;font-size:1.5rem;color:var(--tea);}
+.toc-badge.b-cq{background:linear-gradient(160deg,var(--cq),var(--cq-dark));}
+.toc-badge.b-cd{background:linear-gradient(160deg,var(--cd),var(--cd-dark));}
+.toc-badge.b-gj{background:var(--ink);}
+.toc-main{font-family:'Noto Serif SC',serif;font-weight:700;font-size:1.15rem;letter-spacing:1px;}
+.toc-sub{margin-left:auto;text-align:right;color:var(--ink-soft);font-size:.84rem;line-height:1.5;}
+.toc-arrow{flex:none;color:#B4A888;font-size:1.05rem;}
 
 /* ---------- 移动端 DAY 导航 ---------- */
 .mobile-day-nav{
-    display:flex;justify-content:space-between;gap:8px;
-    margin:0 26px 18px;padding:8px;
-    background:#EFE9D8;border:1px solid var(--line);border-radius:8px;
+    display:flex;gap:8px;
+    margin:0 22px;
+    background:rgba(245,242,234,.96);
+    padding:8px;border-radius:8px;
     position:sticky;top:8px;z-index:60;
-    box-shadow:0 2px 6px rgba(46,42,36,.08);
+    box-shadow:0 2px 8px rgba(46,42,36,.10);
+    border:1px solid var(--line);
 }
 .day-btn{
-    flex:1;padding:9px 4px;cursor:pointer;text-align:center;
-    background:var(--paper-card);border:1.5px solid var(--line);border-radius:6px;
-    font-weight:600;color:var(--ink);font-size:.88rem;
-    font-family:'Noto Sans SC',sans-serif;transition:all .25s;
+    flex:1;padding:9px 4px;
+    background:var(--paper-card);
+    border:1.5px solid var(--line);border-radius:6px;
+    font-weight:600;color:var(--ink-soft);
+    cursor:pointer;font-size:.85rem;text-align:center;
+    font-family:'Noto Sans SC',sans-serif;
+    transition:all .25s;
 }
 .day-btn.active{background:var(--ink);color:#F5F1E6;border-color:var(--ink);}
 
-/* ---------- 两幕通用 ---------- */
-.act{padding:26px 26px 30px;}
-.act-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
-.act-tag{
-    font-size:.78rem;font-weight:700;letter-spacing:3px;
-    padding:4px 11px;border:1.5px solid currentColor;border-radius:3px;
+/* ---------- 分卷通用 ---------- */
+.volume{padding:28px 22px 34px;scroll-margin-top:70px;}
+.vol-cq{background:linear-gradient(180deg,#E6EAED 0%,#ECEFF0 55%,#E9EDEF 100%);}
+.vol-cd{background:linear-gradient(180deg,#F4F1E2 0%,#F2EFE3 100%);}
+.vol-head{text-align:center;margin-bottom:20px;}
+.vol-title{
+    font-family:'Noto Serif SC',serif;font-weight:900;
+    font-size:clamp(1.5rem,3.4vw,1.9rem);letter-spacing:3px;
 }
-.act-name{font-family:'Noto Serif SC',serif;font-size:1.65rem;font-weight:900;letter-spacing:7px;}
-.act-sub{font-size:.85rem;letter-spacing:2px;}
-.day{margin-top:24px;}
-.day-head h2{font-size:clamp(1.12rem,2.4vw,1.4rem);font-weight:700;}
-.route{font-size:.83rem;letter-spacing:.5px;padding:9px 2px 0;line-height:1.9;}
-.day-note{padding:12px 15px;border-radius:0 8px 8px 0;font-size:clamp(.87rem,1.4vw,.96rem);margin-top:14px;}
-.stop{display:flex;gap:12px;align-items:flex-start;}
-.stop-body{flex:1;min-width:0;}
-.stop-top{font-size:clamp(.92rem,1.5vw,1rem);line-height:1.55;}
-.place{font-family:'Noto Serif SC',serif;font-weight:700;}
-.stop-sub{font-size:.85rem;margin-top:3px;}
-.budget{border-radius:4px;padding:0 6px;font-weight:600;font-size:.86em;display:inline-block;margin-left:2px;}
+.vol-cq .vol-title{color:var(--cq-dark);}
+.vol-cd .vol-title{color:var(--cd-dark);}
+.vol-rule{
+    margin:10px auto 0;width:190px;height:2px;position:relative;
+}
+.vol-cq .vol-rule{background:linear-gradient(90deg,transparent,var(--cq),transparent);}
+.vol-cd .vol-rule{background:linear-gradient(90deg,transparent,var(--cd),transparent);}
+.vol-rule::after{
+    content:"";position:absolute;left:50%;top:50%;
+    width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);
+}
+.vol-cq .vol-rule::after{background:var(--brick);}
+.vol-cd .vol-rule::after{background:var(--tea);}
+
+.day{max-width:960px;margin:0 auto 28px;scroll-margin-top:76px;}
+.day:last-child{margin-bottom:6px;}
 .day-section{display:none;}
 .day-section.active{display:block;}
 
-/* ---------- 第一幕 · 重庆 梯坎山城 ---------- */
-.act-cq{background:linear-gradient(180deg,#E9EDEF,#E3E8EB);border-top:2px solid #C7D0D6;border-bottom:2px solid #C7D0D6;}
-.act-cq .act-tag{color:var(--cq-dark);}
-.act-cq .act-name{color:var(--cq-dark);}
-.act-cq .act-sub{color:#7A8794;}
+.day-head{
+    font-family:'Noto Serif SC',serif;font-weight:700;
+    font-size:clamp(1.05rem,2.4vw,1.22rem);letter-spacing:1px;
+    color:#F4F0E4;
+    padding:12px 18px;border-radius:8px;
+}
 .day-head-cq{
-    background:linear-gradient(90deg,var(--cq-deep),#54687C);
-    color:#F2EFE6;padding:12px 18px 13px;
-    clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%);
-    box-shadow:0 2px 6px rgba(62,82,101,.25);
+    background:linear-gradient(120deg,var(--cq-deep),var(--cq-dark));
+    clip-path:polygon(0 0,calc(100% - 26px) 0,100% 100%,0 100%);
+    border-bottom:3px solid var(--brick);
+    padding-right:44px;
 }
-.day-head-cq h2{letter-spacing:1px;}
-.act-cq .route{color:var(--cq-dark);}
-.stops-cq{margin-top:14px;}
-.stop-cq{
-    background:#FCFDFD;border:1px solid #C9D2D9;border-left:4px solid var(--cq);
-    border-radius:6px;padding:10px 13px;margin-bottom:9px;
-    box-shadow:0 1px 3px rgba(70,88,106,.10);
-    width:calc(100% - var(--off,0px));margin-left:var(--off,0px);
+.day-head-cd{
+    background:linear-gradient(120deg,var(--cd),var(--cd-dark));
+    border-bottom:3px solid var(--tea);
 }
-.s0{--off:0px;}.s1{--off:20px;}.s2{--off:40px;}.s3{--off:60px;}
-.time-cq{
-    flex:none;min-width:60px;text-align:center;
-    background:linear-gradient(180deg,#54687C,var(--cq-dark));
-    color:#F5F1E6;font-family:'Noto Serif SC',serif;font-weight:700;font-size:.95rem;
-    padding:6px 9px;border-radius:4px;border-bottom:3px solid var(--brick);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+.bamboo-rod{
+    height:9px;margin:9px 2px 2px;border-radius:5px;
+    background:repeating-linear-gradient(90deg,var(--cd) 0 54px,#42563F 54px 58px);
+    opacity:.75;
 }
-.stop-cq .stop-sub{color:#75828E;}
-.budget-cq{background:var(--brick-soft);color:#8A4433;border:1px solid #D9BBA9;}
-.day-note-cq{background:#DFE5E8;border-left:4px solid var(--brick);color:#3C4650;}
+.route{
+    margin:11px 2px 12px;
+    font-size:.84rem;color:var(--ink-soft);letter-spacing:.4px;line-height:1.7;
+}
+.route .r-lab{font-weight:700;margin-right:4px;}
+.vol-cq .route .r-lab{color:var(--cq-dark);}
+.vol-cd .route .r-lab{color:var(--cd-dark);}
 
-/* 转场 · 高铁轨道带 */
-.rail-band{margin:20px 0 14px;}
-.rail-caps{
-    display:flex;justify-content:space-between;align-items:center;
-    font-family:'Noto Serif SC',serif;font-weight:700;letter-spacing:6px;
-    font-size:.9rem;color:#6B5B43;padding:0 6px 7px;
+/* ---------- 站点卡 ---------- */
+.stops{display:flex;flex-direction:column;gap:9px;}
+.stops-cd{gap:14px;}
+.stop{
+    display:flex;gap:12px;align-items:stretch;
+    background:var(--paper-card);
+    border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;
+    box-shadow:0 1px 4px rgba(46,42,36,.05);
 }
-.rail-caps .arr{letter-spacing:0;color:#9A8A6A;}
+.stop-cd{border-radius:12px;padding:15px 18px;}
+.stops-cq .stop.s0{margin-left:0;}
+.stops-cq .stop.s1{margin-left:20px;}
+.stops-cq .stop.s2{margin-left:40px;}
+.stops-cq .stop.s3{margin-left:60px;}
+.time{
+    flex:none;min-width:66px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    border-radius:6px;
+    font-weight:700;font-size:.95rem;color:#F5F1E6;
+    padding:6px 4px;
+}
+.time-cq{background:linear-gradient(180deg,var(--cq),var(--cq-dark));border-bottom:3px solid var(--brick);}
+.time-cd{background:linear-gradient(180deg,var(--cd),var(--cd-dark));border-bottom:3px solid var(--tea);}
+.time-rail{background:linear-gradient(135deg,var(--cq) 0 50%,var(--cd) 50% 100%);border-bottom:3px solid var(--tea);}
+.stop-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;}
+.place{font-weight:700;font-size:1.02rem;}
+.stop-cd .place{font-size:1.05rem;}
+.stop-body{margin-top:1px;font-size:.95rem;}
+.budget{
+    display:inline-block;padding:0 8px;margin-left:6px;
+    border-radius:20px;font-size:.82rem;font-weight:600;
+    vertical-align:1px;
+}
+.budget-cq{background:var(--brick-soft);color:#8A4230;}
+.budget-cd{background:var(--tea-soft);color:#7A5C26;}
+.stop-sub{margin-top:3px;font-size:.83rem;color:var(--ink-soft);}
+.stop-sub .k{color:#A2967C;}
+.day-note{
+    margin-top:12px;padding:11px 14px;
+    border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.7;
+}
+.day-note-cq{background:#EDF1F3;border-left:4px solid var(--cq);}
+.day-note-cd{background:#F8F3DF;border-left:4px solid var(--tea);}
+
+/* ---------- 卷间页：轨道带转场 ---------- */
+.rail-band{
+    margin:16px -4px 6px;
+    background:linear-gradient(90deg,#EDF0F2 0%,#F3EFE0 55%,#F6F1E0 100%);
+    border-radius:6px;
+    padding:10px 14px 14px;
+}
 .rail-track{
-    height:14px;opacity:.85;
+    height:10px;
     background:
-      repeating-linear-gradient(90deg,rgba(107,91,67,.55) 0 8px,transparent 8px 24px),
-      linear-gradient(180deg,transparent 2px,#5A4A36 2px 4px,transparent 4px 10px,#5A4A36 10px 12px,transparent 12px);
+        repeating-linear-gradient(90deg,#7A7263 0 6px,transparent 6px 30px),
+        linear-gradient(180deg,transparent 2px,#55504A 2px 4px,transparent 4px 6px,#55504A 6px 8px,transparent 8px);
+}
+.rail-caps{
+    text-align:center;
+    padding:9px 0 10px;
+    font-family:'Noto Serif SC',serif;font-weight:700;
+    letter-spacing:6px;font-size:.9rem;color:var(--ink-soft);
 }
 .rail-stop{
-    display:flex;gap:12px;align-items:flex-start;
-    background:linear-gradient(90deg,#EDF0F2 0%,#F3EFE0 100%);
-    border:1.5px solid #8A7A5C;border-radius:8px;
-    padding:13px 15px;margin:9px 0;
-    box-shadow:0 2px 6px rgba(107,91,67,.15);
+    background:linear-gradient(90deg,#FDFCF8,#FBF7EA);
+    border:1px solid #CFC4A4;
+    margin-left:0;
 }
-.time-rail{
-    flex:none;min-width:60px;text-align:center;
-    background:linear-gradient(135deg,var(--cq-dark) 0 50%,var(--cd-dark) 50% 100%);
-    color:#F5F1E6;font-family:'Noto Serif SC',serif;font-weight:700;font-size:.95rem;
-    padding:6px 9px;border-radius:4px;border-bottom:3px solid var(--tea);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
-}
-.rail-stop .stop-sub{color:#7A7060;}
-.budget-rail{background:var(--tea-soft);color:#77592A;border:1px solid #D9C491;}
 
-/* ---------- 第二幕 · 成都 平原茶馆 ---------- */
-.act-cd{background:linear-gradient(180deg,#F3F0E2,#EFEAD8);border-top:2px solid #DCD2B4;}
-.act-cd .act-tag{color:var(--cd-dark);}
-.act-cd .act-name{color:var(--cd-dark);}
-.act-cd .act-sub{color:#8A826C;}
-.day-head-cd{
-    background:linear-gradient(90deg,var(--cd-dark),#617D63);
-    color:#F7F3E3;padding:13px 18px;border-radius:10px;
-    box-shadow:0 2px 6px rgba(78,102,80,.22);
+/* ---------- 共笺（书末附录） ---------- */
+.gongjian{
+    background:#FCFAF3;
+    border-top:3px double #B9AE93;
+    padding:30px 22px 34px;
+    font-size:.9rem;
+    scroll-margin-top:70px;
 }
-.day-head-cd h2{letter-spacing:1px;}
-.bamboo-rod{
-    height:8px;border-radius:4px;margin-top:9px;opacity:.75;
-    background:repeating-linear-gradient(90deg,#7E9A7C 0 54px,#55705A 54px 58px);
+.gj-inner{max-width:960px;margin:0 auto;}
+.gj-head{text-align:center;}
+.gj-title{
+    font-family:'Noto Serif SC',serif;font-weight:900;
+    font-size:clamp(1.35rem,3vw,1.65rem);letter-spacing:3px;color:var(--ink);
 }
-.act-cd .route{color:#68755C;}
-.stops-cd{margin-top:16px;}
-.stop-cd{
-    background:#FFFDF6;border:1px solid #DCD2B4;border-radius:12px;
-    padding:16px 18px;margin-bottom:18px;
-    box-shadow:0 1px 4px rgba(122,102,54,.07);
+.gj-sub{margin-top:5px;color:var(--ink-soft);font-size:.84rem;letter-spacing:2px;}
+.motto{
+    margin:18px 0 6px;
+    background:repeating-linear-gradient(45deg,#E9E2CC 0 10px,#DFD5B9 10px 20px);
+    border:1px solid var(--line);border-radius:8px;
+    text-align:center;padding:15px 10px;
 }
-.time-cd{
-    flex:none;min-width:62px;text-align:center;
-    background:linear-gradient(180deg,#6C8A6A,#55705A);
-    color:#F7F3E3;font-family:'Noto Serif SC',serif;font-weight:700;font-size:.98rem;
-    padding:8px 10px;border-radius:6px;border-bottom:3px solid var(--tea);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+.motto-text{
+    font-family:'Noto Serif SC',serif;font-weight:700;
+    font-size:clamp(1.1rem,2.6vw,1.35rem);letter-spacing:5px;color:#4C4433;
 }
-.stop-cd .stop-sub{color:#7A7261;}
-.budget-cd{background:var(--tea-soft);color:#77592A;border:1px solid #D9C491;}
-.day-note-cd{background:#ECE5CB;border-left:4px solid var(--cd);color:#4C4636;}
+.gj-sec-title{
+    font-family:'Noto Serif SC',serif;font-weight:700;
+    font-size:1.08rem;color:var(--ink);
+    margin:22px 0 10px;padding-bottom:6px;
+    border-bottom:2px solid var(--ink);
+}
+.table-wrap{
+    overflow-x:auto;
+    border:1px solid var(--line);border-radius:8px;
+    background:var(--paper-card);
+}
+.gongjian table{width:100%;min-width:560px;border-collapse:collapse;font-size:.87rem;}
+.gongjian th,.gongjian td{
+    padding:7px 10px;text-align:left;
+    border-bottom:1px solid #EDE7D3;line-height:1.5;
+}
+.gongjian th{background:#EFEAD7;font-weight:600;color:#4C4433;}
+.gongjian tr:nth-child(even) td{background:#FAF7EC;}
+.gongjian .cat{font-weight:600;color:var(--cq-dark);white-space:nowrap;}
+.note{
+    background:#F1EEE0;
+    border-left:3px solid var(--brick);
+    padding:10px 13px;margin:12px 0;
+    border-radius:0 6px 6px 0;font-size:.88rem;
+}
+.reservation-link{
+    color:#9A6A1B;font-weight:700;cursor:pointer;
+    text-decoration:none;border-bottom:1px dotted #9A6A1B;
+}
+.reservation-link:hover{color:var(--brick);}
+.reservation-details{
+    display:none;
+    margin-top:12px;
+    border:1px solid var(--line);border-radius:8px;
+    padding:13px 14px;background:#FDFBF4;
+}
+.reservation-details .gj-sec-title{margin-top:2px;}
+.fcards{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;}
+.fcard{
+    flex:1;min-width:230px;
+    background:var(--paper-card);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;
+}
+.fcard-head{
+    padding:8px 10px;text-align:center;
+    font-weight:700;color:#FBF7EC;font-size:.95rem;letter-spacing:2px;
+}
+.fcard-head.f-food{background:var(--brick);}
+.fcard-head.f-sight{background:var(--cq);}
+.fcard-head.f-culture{background:var(--cd);}
+.fcard ul{list-style:none;padding:10px 14px 12px;}
+.fcard li{
+    position:relative;padding-left:15px;margin-bottom:6px;
+    font-size:.88rem;line-height:1.55;
+}
+.fcard li:last-child{margin-bottom:0;}
+.fcard li::before{content:"•";position:absolute;left:0;font-weight:700;}
+.f-food-l li::before{color:var(--brick);}
+.f-sight-l li::before{color:var(--cq);}
+.f-culture-l li::before{color:var(--cd);}
+.tips{
+    background:#F7F3E4;
+    border-left:4px solid var(--tea);
+    border-radius:0 8px 8px 0;
+    padding:13px 16px 7px;
+}
+.tips p{margin-bottom:9px;font-size:.89rem;line-height:1.65;}
 
 /* ---------- 页脚 ---------- */
 footer{
-    background:var(--ink);color:#D9D2BE;text-align:center;
-    padding:24px 18px 26px;font-size:.9rem;line-height:1.9;
+    background:#37322B;color:#E9E2D0;
+    text-align:center;
+    padding:22px 18px 24px;
+    font-size:.88rem;line-height:1.8;
 }
-footer .f-seal{
-    display:inline-block;background:var(--seal);color:#F7F1E3;
-    font-family:'Noto Serif SC',serif;font-weight:700;letter-spacing:4px;
-    padding:2px 8px 2px 12px;border-radius:3px;margin-bottom:10px;font-size:.85rem;
+.foot-seal{
+    display:inline-block;
+    background:var(--seal);color:#F7F1E3;
+    font-family:'Noto Serif SC',serif;font-weight:700;
+    letter-spacing:3px;font-size:.78rem;
+    padding:3px 6px 3px 9px;border-radius:3px;
+    margin-bottom:9px;
 }
 
 /* ---------- 桌面端 ---------- */
@@ -358,30 +411,28 @@ footer .f-seal{
 /* ---------- 移动端 ---------- */
 @media (max-width:768px){
     body{padding:8px;}
-    .shared{padding:16px 14px 2px;}
-    .act{padding:20px 14px 24px;}
-    .mobile-day-nav{margin:0 14px 14px;top:6px;padding:6px;}
-    .day-btn{padding:8px 2px;font-size:.82rem;}
-    .cards{grid-template-columns:1fr;}
-    .panel{padding:13px;}
-    table{min-width:600px;}
-    .seal{top:12px;right:12px;font-size:1.02rem;padding:7px 4px 3px;}
-    .s1{--off:8px;}.s2{--off:16px;}.s3{--off:24px;}
-    .stop-cq{padding:9px 11px;margin-bottom:8px;}
-    .stop-cd{padding:13px 14px;margin-bottom:14px;border-radius:10px;}
-    .time-cq,.time-rail{min-width:54px;font-size:.88rem;padding:5px 7px;}
-    .time-cd{min-width:56px;font-size:.9rem;padding:6px 8px;}
+    .toc{padding:16px 14px 18px;}
+    .toc-sub{display:none;}
+    .volume{padding:22px 12px 26px;}
+    .mobile-day-nav{margin:0 12px;}
+    .stops-cq .stop.s1{margin-left:8px;}
+    .stops-cq .stop.s2{margin-left:16px;}
+    .stops-cq .stop.s3{margin-left:24px;}
+    .stop{padding:10px 11px;}
+    .stop-cd{padding:13px 13px;}
+    .time{min-width:58px;font-size:.88rem;}
+    .gongjian{padding:24px 12px 28px;}
+    .gongjian table{min-width:520px;}
+    .seal{font-size:1.02rem;top:12px;right:12px;}
     .back-to-home{top:10px;left:10px;padding:6px 12px;font-size:.8rem;}
     .back-to-home.scrolled span{display:none;}
     .back-to-top{bottom:15px;right:15px;width:40px;height:40px;}
-    header.hero{padding:30px 12px 0;}
-    .motto-text{letter-spacing:5px;}
 }
 </style>
 </head>
 <body>
 <a href="/index.html" class="back-to-home" id="backHome">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3l9 8.5"/><path d="M5.5 10v10h13V10"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
     <span>返回首页</span>
 </a>
 
@@ -390,137 +441,47 @@ footer .f-seal{
         <div class="seal">川渝</div>
         <h1>重庆四川4天3晚旅游攻略</h1>
         <p class="subtitle">山城魔幻与天府之国的完美融合</p>
-        <div class="hero-scene">
-            <svg viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-                <rect x="450" y="196" width="440" height="34" fill="#B9C9D2" opacity="0.35"/>
-                <rect x="0" y="224" width="1440" height="6" fill="#D9D2BC" opacity="0.6"/>
-                <!-- 左：山城层叠楼群 -->
-                <g>
-                    <rect x="26" y="164" width="54" height="66" fill="#7E8F9C"/>
-                    <rect x="88" y="138" width="48" height="92" fill="#5B6B7A"/>
-                    <rect x="144" y="112" width="60" height="118" fill="#6E7F8E"/>
-                    <rect x="212" y="82" width="46" height="148" fill="#54687C"/>
-                    <rect x="266" y="122" width="58" height="108" fill="#7E8F9C"/>
-                    <rect x="332" y="62" width="50" height="168" fill="#5B6B7A"/>
-                    <rect x="390" y="98" width="62" height="132" fill="#6E7F8E"/>
-                    <rect x="460" y="44" width="48" height="186" fill="#54687C"/>
-                    <g fill="#F5F2EA" opacity="0.5">
-                        <rect x="222" y="96" width="8" height="10"/><rect x="238" y="96" width="8" height="10"/><rect x="222" y="116" width="8" height="10"/>
-                        <rect x="342" y="76" width="8" height="10"/><rect x="358" y="76" width="8" height="10"/><rect x="342" y="96" width="8" height="10"/><rect x="358" y="116" width="8" height="10"/>
-                        <rect x="470" y="58" width="8" height="10"/><rect x="486" y="78" width="8" height="10"/><rect x="470" y="98" width="8" height="10"/>
-                    </g>
-                </g>
-                <!-- 索道斜线 -->
-                <line x1="40" y1="36" x2="540" y2="128" stroke="#46586A" stroke-width="2"/>
-                <line x1="40" y1="45" x2="540" y2="137" stroke="#46586A" stroke-width="1" opacity="0.55"/>
-                <line x1="302" y1="84" x2="302" y2="97" stroke="#46586A" stroke-width="2"/>
-                <rect x="289" y="97" width="27" height="18" rx="3" fill="#A8543F"/>
-                <!-- 雾 -->
-                <ellipse cx="200" cy="88" rx="150" ry="15" fill="#FFFFFF" opacity="0.35"/>
-                <ellipse cx="430" cy="128" rx="115" ry="11" fill="#FFFFFF" opacity="0.3"/>
-                <!-- 中：江面水纹 -->
-                <path d="M470 208 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#8FA6B3" stroke-width="2.5" fill="none"/>
-                <path d="M500 221 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#8FA6B3" stroke-width="2" fill="none" opacity="0.7"/>
-                <!-- 右：平原低平天际线 -->
-                <g>
-                    <rect x="885" y="188" width="140" height="42" fill="#AAA18A"/>
-                    <rect x="1035" y="200" width="180" height="30" fill="#98917A"/>
-                    <rect x="1245" y="212" width="104" height="18" fill="#8F8875"/>
-                    <rect x="1257" y="197" width="80" height="15" fill="#98917A"/>
-                    <rect x="1269" y="183" width="56" height="14" fill="#8F8875"/>
-                    <rect x="1281" y="174" width="32" height="9" fill="#98917A"/>
-                    <rect x="1360" y="178" width="80" height="52" fill="#A79E86"/>
-                </g>
-            </svg>
-        </div>
+        <svg class="hero-scene" viewBox="0 0 1080 120" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="30" y="52" width="52" height="68" fill="#7C8B99"/>
+            <rect x="92" y="34" width="58" height="86" fill="#66788A"/>
+            <rect x="160" y="60" width="46" height="60" fill="#8795A3"/>
+            <rect x="216" y="22" width="62" height="98" fill="#5B6B7A"/>
+            <rect x="288" y="46" width="50" height="74" fill="#71808F"/>
+            <rect x="348" y="68" width="42" height="52" fill="#8B98A5"/>
+            <line x1="60" y1="20" x2="420" y2="86" stroke="#A8543F" stroke-width="2"/>
+            <rect x="228" y="44" width="20" height="12" rx="3" fill="#A8543F"/>
+            <path d="M0,104 C120,96 240,110 380,104 C520,98 640,110 780,104 C900,99 1000,108 1080,103 L1080,120 L0,120 Z" fill="#B9C4C6"/>
+            <rect x="716" y="82" width="86" height="38" fill="#B3A582"/>
+            <rect x="812" y="90" width="104" height="30" fill="#C0B28C"/>
+            <rect x="926" y="78" width="70" height="42" fill="#A99B74"/>
+            <rect x="838" y="58" width="52" height="34" fill="#BCAF8B"/>
+            <rect x="858" y="44" width="14" height="16" fill="#A99B74"/>
+            <path d="M852,44 L865,30 L878,44 Z" fill="#8F815F"/>
+        </svg>
         <div class="scene-caps"><span>山城</span><span>天府</span></div>
     </header>
 
-    <div class="shared">
-        <h2 class="sec-title">📋 准备事项</h2>
-        <div class="panel">
-            <div class="table-wrap">
-                <table>
-                    <tr><th>类别</th><th>事项</th><th>说明/注意事项</th></tr>
-                    <tr><td class="cat">背包</td><td>双肩包</td><td>轻便出行，装随身物品</td></tr>
-                    <tr><td class="cat">证件类</td><td>身份证</td><td>必备</td></tr>
-                    <tr><td class="cat" rowspan="3">电子类</td><td>充电宝</td><td>≤100Wh（民航规定）</td></tr>
-                    <tr><td>充电器</td><td>带Type-C接口</td></tr>
-                    <tr><td>耳机</td><td>地铁/高铁使用</td></tr>
-                    <tr><td class="cat" rowspan="4">日用类</td><td>薄外套</td><td>重庆多雾，成都温差大</td></tr>
-                    <tr><td>折叠伞</td><td>防雨防晒</td></tr>
-                    <tr><td>舒适鞋</td><td>日均步数2万+</td></tr>
-                    <tr><td>现金</td><td>300-500元（小额支付）</td></tr>
-                    <tr><td class="cat">预约类</td><td>景点预约</td><td><a id="reservation-toggle" class="reservation-link">详情</a></td></tr>
-                </table>
-            </div>
-        </div>
-
-        <div id="preparation-note" class="note">
-            <strong>注意：</strong> 成都博物馆和武侯祠需提前预约，特别是周末和节假日
-        </div>
-
-        <div id="reservation-details" class="reservation-details panel">
-            <h2>景点预约详情</h2>
-            <div class="table-wrap">
-                <table>
-                    <tr><th>景点名称</th><th>门票价格</th><th>预约要求</th><th>预约路径</th><th>闭馆/闭园时间</th></tr>
-                    <tr><td>洪崖洞</td><td>免费</td><td>现场预约</td><td>洪崖洞小程序</td><td>23:00关灯</td></tr>
-                    <tr><td>湖广会馆</td><td>25元</td><td>当天预约</td><td>公众号/现场</td><td>18:00闭馆</td></tr>
-                    <tr><td>武侯祠</td><td>50元</td><td>提前1-3天预约</td><td>"成都武侯祠"公众号</td><td>18:00闭馆</td></tr>
-                    <tr><td>成都博物馆</td><td>免费</td><td>提前1-7天预约</td><td>"成都博物馆"公众号</td><td>周一闭馆</td></tr>
-                </table>
-            </div>
-        </div>
-
-        <div class="motto">
-            <div class="weave"></div>
-            <div class="motto-text">山城魔幻 · 天府之国</div>
-            <div class="weave"></div>
-        </div>
-
-        <div class="cards">
-            <div class="fcard c-food">
-                <div class="fcard-head">川渝美食</div>
-                <ul>
-                    <li>重庆火锅、小面、酸辣粉</li>
-                    <li>成都串串香、担担面</li>
-                    <li>特色小吃：毛血旺、兔头</li>
-                    <li>甜品：冰粉、凉糕、糍粑</li>
-                </ul>
-            </div>
-            <div class="fcard c-sight">
-                <div class="fcard-head">必游景点</div>
-                <ul>
-                    <li>洪崖洞夜景</li>
-                    <li>解放碑步行街</li>
-                    <li>李子坝轻轨穿楼</li>
-                    <li>宽窄巷子</li>
-                    <li>武侯祠</li>
-                    <li>成都博物馆</li>
-                </ul>
-            </div>
-            <div class="fcard c-culture">
-                <div class="fcard-head">文化体验</div>
-                <ul>
-                    <li>重庆湖广会馆</li>
-                    <li>成都川剧变脸</li>
-                    <li>青羊宫道教文化</li>
-                    <li>文殊院佛教文化</li>
-                    <li>武侯祠三国文化</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="tips">
-            <h2>重庆四川旅行小贴士</h2>
-            <p><strong>最佳旅行时间：</strong> 3月-5月和9月-11月是重庆四川最佳旅游季节，气候宜人。</p>
-            <p><strong>交通建议：</strong> 重庆推荐使用轻轨+滴滴组合，成都地铁发达，建议下载"天府通"APP扫码乘车。</p>
-            <p><strong>美食地图：</strong> 重庆推荐解放碑八一路好吃街，成都推荐建设路小吃街和魁星楼美食街。</p>
-            <p><strong>文化体验：</strong> 重庆可体验长江索道，成都可以观看川剧变脸表演。</p>
-            <p><strong>防坑提醒：</strong> 景区周边水果摊、特产店价格虚高，建议在超市购买特产。</p>
-        </div>
-    </div>
+    <nav class="toc">
+        <div class="toc-title">目录</div>
+        <a class="toc-row" href="#vol-cq">
+            <span class="toc-badge b-cq">卷一</span>
+            <span class="toc-main">卷一 · 重庆</span>
+            <span class="toc-sub">DAY1 行程表 - 山城重庆<br>DAY2 行程表 - 重庆印象</span>
+            <span class="toc-arrow">→</span>
+        </a>
+        <a class="toc-row" href="#vol-cd">
+            <span class="toc-badge b-cd">卷二</span>
+            <span class="toc-main">卷二 · 成都</span>
+            <span class="toc-sub">DAY3 行程表 - 成都漫步<br>DAY4 行程表 - 文化成都</span>
+            <span class="toc-arrow">→</span>
+        </a>
+        <a class="toc-row" href="#gongjian">
+            <span class="toc-badge b-gj">共笺</span>
+            <span class="toc-main">共笺 · 行前与贴士</span>
+            <span class="toc-sub">准备事项 · 景点预约详情<br>重庆四川旅行小贴士</span>
+            <span class="toc-arrow">→</span>
+        </a>
+    </nav>
 
     <div class="mobile-day-nav">
         <button class="day-btn active" data-day="1">DAY 1</button>
@@ -529,306 +490,489 @@ footer .f-seal{
         <button class="day-btn" data-day="4">DAY 4</button>
     </div>
 
-    <div class="act act-cq">
-        <div class="act-head">
-            <span class="act-tag">第一幕</span>
-            <span class="act-name">山城</span>
-            <span class="act-sub">山城重庆 · 重庆印象</span>
+    <!-- ================= 卷一 · 重庆 ================= -->
+    <section class="volume vol-cq" id="vol-cq">
+        <div class="vol-head">
+            <div class="vol-title">卷一 · 重庆</div>
+            <div class="vol-rule"></div>
         </div>
 
         <div class="day day-section active" id="day1-section">
-            <div class="day-head-cq"><h2>🗓️ DAY1 行程表 - 山城重庆</h2></div>
-            <div class="route">重庆北站 → 重庆工商大学站 → 领事巷 → 湖广会馆 → 解放碑 → 解放碑附近 → 洪崖洞 → 江滨公园</div>
-            <div class="stops-cq">
+            <h2 class="day-head day-head-cq">🗓️ DAY1 行程表 - 山城重庆</h2>
+            <p class="route"><span class="r-lab">路线</span>重庆北站 → 重庆工商大学站 → 领事巷 → 湖广会馆 → 解放碑 → 解放碑附近 → 洪崖洞 → 江滨公园</p>
+            <div class="stops stops-cq">
                 <div class="stop stop-cq s0">
-                    <div class="time-cq">13:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">重庆北站</span>　抵达重庆 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">轻轨3号线 · 20分钟</div>
+                    <div class="time time-cq">13:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">重庆北站</span></div>
+                        <div class="stop-body">抵达重庆<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 轻轨3号线 <span class="k">交通耗时</span> 20分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s1">
-                    <div class="time-cq">13:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">重庆工商大学站</span>　酒店办理入住 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cq">13:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">重庆工商大学站</span></div>
+                        <div class="stop-body">酒店办理入住<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s2">
-                    <div class="time-cq">14:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">领事巷</span>　山城步道下行游览 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">滴滴约15元 · 15分钟</div>
+                    <div class="time time-cq">14:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">领事巷</span></div>
+                        <div class="stop-body">山城步道下行游览<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约15元 <span class="k">交通耗时</span> 15分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s3">
-                    <div class="time-cq">16:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">湖广会馆</span>　参观清代会馆建筑群 <span class="budget budget-cq">(25元)</span></div>
-                        <div class="stop-sub">滴滴约10元 · 10分钟</div>
+                    <div class="time time-cq">16:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">湖广会馆</span></div>
+                        <div class="stop-body">参观清代会馆建筑群<span class="budget budget-cq">(25元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约10元 <span class="k">交通耗时</span> 10分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s0">
-                    <div class="time-cq">17:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">解放碑</span>　逛街购物、拍照打卡 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 10分钟</div>
+                    <div class="time time-cq">17:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">解放碑</span></div>
+                        <div class="stop-body">逛街购物、拍照打卡<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 10分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s1">
-                    <div class="time-cq">19:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">解放碑附近</span>　晚餐：重庆火锅 <span class="budget budget-cq">(100元)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cq">19:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">解放碑附近</span></div>
+                        <div class="stop-body">晚餐：重庆火锅<span class="budget budget-cq">(100元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s2">
-                    <div class="time-cq">20:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">洪崖洞</span>　欣赏夜景 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 10分钟</div>
+                    <div class="time time-cq">20:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">洪崖洞</span></div>
+                        <div class="stop-body">欣赏夜景<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 10分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s3">
-                    <div class="time-cq">21:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">江滨公园</span>　隔江欣赏洪崖洞全景 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 15分钟</div>
+                    <div class="time time-cq">21:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">江滨公园</span></div>
+                        <div class="stop-body">隔江欣赏洪崖洞全景<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 15分钟</div>
                     </div>
                 </div>
             </div>
-            <div class="day-note day-note-cq">
-                <strong>山城步道攻略：</strong> 建议从领事巷出发下行，省力且视野好。洪崖洞最佳拍摄点在江滨公园，晚上10点前关灯。
-            </div>
+            <div class="day-note day-note-cq"><strong>山城步道攻略：</strong> 建议从领事巷出发下行，省力且视野好。洪崖洞最佳拍摄点在江滨公园，晚上10点前关灯。</div>
         </div>
 
         <div class="day day-section" id="day2-section">
-            <div class="day-head-cq"><h2>🗓️ DAY2 行程表 - 重庆印象</h2></div>
-            <div class="route">酒店 → 鹅岭公园 → 鹅岭二厂 → 李子坝 → 李子坝附近 → 重庆光环购物中心 → 重庆北站 → 成都东站 → 梁家巷</div>
-            <div class="stops-cq">
+            <h2 class="day-head day-head-cq">🗓️ DAY2 行程表 - 重庆印象</h2>
+            <p class="route"><span class="r-lab">路线</span>酒店 → 鹅岭公园 → 鹅岭二厂 → 李子坝 → 李子坝附近 → 重庆光环购物中心 → 重庆北站 → 成都东站 → 梁家巷</p>
+            <div class="stops stops-cq">
                 <div class="stop stop-cq s0">
-                    <div class="time-cq">08:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">酒店</span>　早餐 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">—</div>
+                    <div class="time time-cq">08:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">酒店</span></div>
+                        <div class="stop-body">早餐<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> - <span class="k">交通耗时</span> -</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s1">
-                    <div class="time-cq">09:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">鹅岭公园</span>　俯瞰重庆全景 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">滴滴约20元 · 20分钟</div>
+                    <div class="time time-cq">09:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">鹅岭公园</span></div>
+                        <div class="stop-body">俯瞰重庆全景<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约20元 <span class="k">交通耗时</span> 20分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s2">
-                    <div class="time-cq">10:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">鹅岭二厂</span>　文创园区拍照 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 10分钟</div>
+                    <div class="time time-cq">10:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">鹅岭二厂</span></div>
+                        <div class="stop-body">文创园区拍照<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 10分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s3">
-                    <div class="time-cq">12:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">李子坝</span>　观赏轻轨穿楼奇观 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 15分钟</div>
+                    <div class="time time-cq">12:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">李子坝</span></div>
+                        <div class="stop-body">观赏轻轨穿楼奇观<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 15分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s0">
-                    <div class="time-cq">13:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">李子坝附近</span>　午餐：重庆小面 <span class="budget budget-cq">(20元)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cq">13:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">李子坝附近</span></div>
+                        <div class="stop-body">午餐：重庆小面<span class="budget budget-cq">(20元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s1">
-                    <div class="time-cq">14:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">重庆光环购物中心</span>　休闲购物 <span class="budget budget-cq">(灵活)</span></div>
-                        <div class="stop-sub">滴滴约25元 · 25分钟</div>
+                    <div class="time time-cq">14:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">重庆光环购物中心</span></div>
+                        <div class="stop-body">休闲购物<span class="budget budget-cq">(灵活)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约25元 <span class="k">交通耗时</span> 25分钟</div>
                     </div>
                 </div>
             </div>
 
+            <!-- 卷间页：高铁转场 -->
             <div class="rail-band">
-                <div class="rail-caps"><span>重庆</span><span class="arr">—— 转场 ——</span><span>成都</span></div>
                 <div class="rail-track"></div>
-                <div class="rail-stop">
-                    <div class="time-rail">17:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">重庆北站</span>　乘坐高铁前往成都 <span class="budget budget-rail">(150元)</span></div>
-                        <div class="stop-sub">轻轨3号线 · 30分钟</div>
+                <div class="rail-caps">重庆 —— 转场 —— 成都</div>
+                <div class="stop rail-stop">
+                    <div class="time time-rail">17:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">重庆北站</span></div>
+                        <div class="stop-body">乘坐高铁前往成都<span class="budget budget-cq">(150元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 轻轨3号线 <span class="k">交通耗时</span> 30分钟</div>
                     </div>
                 </div>
-                <div class="rail-track"></div>
+                <div class="rail-track" style="margin-top:12px;"></div>
             </div>
 
-            <div class="stops-cq">
+            <div class="stops stops-cq" style="margin-top:10px;">
                 <div class="stop stop-cq s0">
-                    <div class="time-cq">19:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">成都东站</span>　抵达成都 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">地铁1号线 · 25分钟</div>
+                    <div class="time time-cq">19:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">成都东站</span></div>
+                        <div class="stop-body">抵达成都<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 地铁1号线 <span class="k">交通耗时</span> 25分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cq s1">
-                    <div class="time-cq">20:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">梁家巷</span>　酒店办理入住 <span class="budget budget-cq">(免费)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cq">20:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">梁家巷</span></div>
+                        <div class="stop-body">酒店办理入住<span class="budget budget-cq">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
             </div>
-            <div class="day-note day-note-cq">
-                <strong>轻轨穿楼攻略：</strong> 鹅岭公园瞰胜楼是拍摄重庆全景最佳位置之一，从鹅岭二厂到李子坝是下坡路线，推荐步行。
-            </div>
+            <div class="day-note day-note-cq"><strong>轻轨穿楼攻略：</strong> 鹅岭公园瞰胜楼是拍摄重庆全景最佳位置之一，从鹅岭二厂到李子坝是下坡路线，推荐步行。</div>
         </div>
-    </div>
+    </section>
 
-    <div class="act act-cd">
-        <div class="act-head">
-            <span class="act-tag">第二幕</span>
-            <span class="act-name">天府</span>
-            <span class="act-sub">成都漫步 · 文化成都</span>
+    <!-- ================= 卷二 · 成都 ================= -->
+    <section class="volume vol-cd" id="vol-cd">
+        <div class="vol-head">
+            <div class="vol-title">卷二 · 成都</div>
+            <div class="vol-rule"></div>
         </div>
 
         <div class="day day-section" id="day3-section">
-            <div class="day-head-cd"><h2>🗓️ DAY3 行程表 - 成都漫步</h2></div>
+            <h2 class="day-head day-head-cd">🗓️ DAY3 行程表 - 成都漫步</h2>
             <div class="bamboo-rod"></div>
-            <div class="route">酒店 → IFS国金中心 → 太古里 → 太古里附近 → 青羊宫 → 文殊院 → 武侯祠 → 宽窄巷子 → 酒店</div>
-            <div class="stops-cd">
+            <p class="route"><span class="r-lab">路线</span>酒店 → IFS国金中心 → 太古里 → 太古里附近 → 青羊宫 → 文殊院 → 武侯祠 → 宽窄巷子 → 酒店</p>
+            <div class="stops stops-cd">
                 <div class="stop stop-cd">
-                    <div class="time-cd">08:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">酒店</span>　早餐 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">—</div>
+                    <div class="time time-cd">08:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">酒店</span></div>
+                        <div class="stop-body">早餐<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> - <span class="k">交通耗时</span> -</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">09:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">IFS国金中心</span>　打卡爬墙大熊猫 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">滴滴约15元 · 15分钟</div>
+                    <div class="time time-cd">09:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">IFS国金中心</span></div>
+                        <div class="stop-body">打卡爬墙大熊猫<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约15元 <span class="k">交通耗时</span> 15分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">10:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">太古里</span>　打卡裸眼3D大屏、逛街 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cd">10:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">太古里</span></div>
+                        <div class="stop-body">打卡裸眼3D大屏、逛街<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">12:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">太古里附近</span>　午餐：四川特色菜 <span class="budget budget-cd">(80元)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cd">12:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">太古里附近</span></div>
+                        <div class="stop-body">午餐：四川特色菜<span class="budget budget-cd">(80元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">14:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">青羊宫</span>　参观道教宫观 <span class="budget budget-cd">(10元)</span></div>
-                        <div class="stop-sub">地铁2号线 · 20分钟</div>
+                    <div class="time time-cd">14:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">青羊宫</span></div>
+                        <div class="stop-body">参观道教宫观<span class="budget budget-cd">(10元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 地铁2号线 <span class="k">交通耗时</span> 20分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">15:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">文殊院</span>　游览佛教寺院 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">滴滴约12元 · 15分钟</div>
+                    <div class="time time-cd">15:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">文殊院</span></div>
+                        <div class="stop-body">游览佛教寺院<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约12元 <span class="k">交通耗时</span> 15分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">17:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">武侯祠</span>　参观三国遗迹 <span class="budget budget-cd">(50元)</span></div>
-                        <div class="stop-sub">滴滴约15元 · 20分钟</div>
+                    <div class="time time-cd">17:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">武侯祠</span></div>
+                        <div class="stop-body">参观三国遗迹<span class="budget budget-cd">(50元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约15元 <span class="k">交通耗时</span> 20分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">19:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">宽窄巷子</span>　逛特色街区、晚餐小吃 <span class="budget budget-cd">(50元)</span></div>
-                        <div class="stop-sub">滴滴约10元 · 10分钟</div>
+                    <div class="time time-cd">19:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">宽窄巷子</span></div>
+                        <div class="stop-body">逛特色街区、晚餐小吃<span class="budget budget-cd">(50元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约10元 <span class="k">交通耗时</span> 10分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">21:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">酒店</span>　休息、外卖老妈蹄花 <span class="budget budget-cd">(30元)</span></div>
-                        <div class="stop-sub">滴滴约15元 · 20分钟</div>
+                    <div class="time time-cd">21:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">酒店</span></div>
+                        <div class="stop-body">休息、外卖老妈蹄花<span class="budget budget-cd">(30元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约15元 <span class="k">交通耗时</span> 20分钟</div>
                     </div>
                 </div>
             </div>
-            <div class="day-note day-note-cd">
-                <strong>宽窄巷子攻略：</strong> IFS大熊猫拍照点在商场7楼露天平台，太古里裸眼3D屏位于太古里东广场。武侯祠的红墙竹影是网红拍照点。
-            </div>
+            <div class="day-note day-note-cd"><strong>宽窄巷子攻略：</strong> IFS大熊猫拍照点在商场7楼露天平台，太古里裸眼3D屏位于太古里东广场。武侯祠的红墙竹影是网红拍照点。</div>
         </div>
 
         <div class="day day-section" id="day4-section">
-            <div class="day-head-cd"><h2>🗓️ DAY4 行程表 - 文化成都</h2></div>
+            <h2 class="day-head day-head-cd">🗓️ DAY4 行程表 - 文化成都</h2>
             <div class="bamboo-rod"></div>
-            <div class="route">五岳宫 → 成都博物馆 → 博物馆咖啡厅 → 酒店 → 酒店附近 → 成都市区 → 机场/车站</div>
-            <div class="stops-cd">
+            <p class="route"><span class="r-lab">路线</span>五岳宫 → 成都博物馆 → 博物馆咖啡厅 → 酒店 → 酒店附近 → 成都市区 → 机场/车站</p>
+            <div class="stops stops-cd">
                 <div class="stop stop-cd">
-                    <div class="time-cd">12:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">五岳宫</span>　午餐：川菜 <span class="budget budget-cd">(80元)</span></div>
-                        <div class="stop-sub">滴滴约15元 · 15分钟</div>
+                    <div class="time time-cd">12:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">五岳宫</span></div>
+                        <div class="stop-body">午餐：川菜<span class="budget budget-cd">(80元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约15元 <span class="k">交通耗时</span> 15分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">13:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">成都博物馆</span>　参观历史文化展览 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">滴滴约10元 · 10分钟</div>
+                    <div class="time time-cd">13:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">成都博物馆</span></div>
+                        <div class="stop-body">参观历史文化展览<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约10元 <span class="k">交通耗时</span> 10分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">15:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">博物馆咖啡厅</span>　下午茶休息 <span class="budget budget-cd">(40元)</span></div>
-                        <div class="stop-sub">步行 · 2分钟</div>
+                    <div class="time time-cd">15:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">博物馆咖啡厅</span></div>
+                        <div class="stop-body">下午茶休息<span class="budget budget-cd">(40元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 2分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">17:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">酒店</span>　取行李、短暂休息 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">滴滴约15元 · 20分钟</div>
+                    <div class="time time-cd">17:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">酒店</span></div>
+                        <div class="stop-body">取行李、短暂休息<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴约15元 <span class="k">交通耗时</span> 20分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">18:30</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">酒店附近</span>　晚餐：成都火锅 <span class="budget budget-cd">(100元)</span></div>
-                        <div class="stop-sub">步行 · 5分钟</div>
+                    <div class="time time-cd">18:30</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">酒店附近</span></div>
+                        <div class="stop-body">晚餐：成都火锅<span class="budget budget-cd">(100元)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 步行 <span class="k">交通耗时</span> 5分钟</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">20:00</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">成都市区</span>　自由活动/购买伴手礼 <span class="budget budget-cd">(灵活)</span></div>
-                        <div class="stop-sub">—</div>
+                    <div class="time time-cd">20:00</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">成都市区</span></div>
+                        <div class="stop-body">自由活动/购买伴手礼<span class="budget budget-cd">(灵活)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> - <span class="k">交通耗时</span> -</div>
                     </div>
                 </div>
                 <div class="stop stop-cd">
-                    <div class="time-cd">次日凌晨</div>
-                    <div class="stop-body">
-                        <div class="stop-top"><span class="place">机场/车站</span>　返程 <span class="budget budget-cd">(免费)</span></div>
-                        <div class="stop-sub">滴滴/地铁 · 根据地点而定</div>
+                    <div class="time time-cd">次日凌晨</div>
+                    <div class="stop-main">
+                        <div class="stop-top"><span class="place">机场/车站</span></div>
+                        <div class="stop-body">返程<span class="budget budget-cd">(免费)</span></div>
+                        <div class="stop-sub"><span class="k">交通方式/费用</span> 滴滴/地铁 <span class="k">交通耗时</span> 根据地点而定</div>
                     </div>
                 </div>
             </div>
-            <div class="day-note day-note-cd">
-                <strong>博物馆攻略：</strong> 成都博物馆建议从顶层往下参观，重点看2-3层。博物馆内皮影戏和木偶戏展区别错过，成都火锅与重庆火锅风味不同，推荐尝试。
+            <div class="day-note day-note-cd"><strong>博物馆攻略：</strong> 成都博物馆建议从顶层往下参观，重点看2-3层。博物馆内皮影戏和木偶戏展区别错过，成都火锅与重庆火锅风味不同，推荐尝试。</div>
+        </div>
+    </section>
+
+    <!-- ================= 共笺 · 行前与贴士 ================= -->
+    <section class="gongjian" id="gongjian">
+        <div class="gj-inner">
+            <div class="gj-head">
+                <div class="gj-title">共笺 · 行前与贴士</div>
+                <div class="gj-sub">准备事项 · 预约详情 · 特色与贴士</div>
+            </div>
+
+            <div class="motto"><span class="motto-text">山城魔幻 · 天府之国</span></div>
+
+            <h3 class="gj-sec-title">📋 准备事项</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>类别</th>
+                        <th>事项</th>
+                        <th>说明/注意事项</th>
+                    </tr>
+                    <tr>
+                        <td class="cat">背包</td>
+                        <td>双肩包</td>
+                        <td>轻便出行，装随身物品</td>
+                    </tr>
+                    <tr>
+                        <td class="cat">证件类</td>
+                        <td>身份证</td>
+                        <td>必备</td>
+                    </tr>
+                    <tr>
+                        <td class="cat" rowspan="3">电子类</td>
+                        <td>充电宝</td>
+                        <td>≤100Wh（民航规定）</td>
+                    </tr>
+                    <tr>
+                        <td>充电器</td>
+                        <td>带Type-C接口</td>
+                    </tr>
+                    <tr>
+                        <td>耳机</td>
+                        <td>地铁/高铁使用</td>
+                    </tr>
+                    <tr>
+                        <td class="cat" rowspan="4">日用类</td>
+                        <td>薄外套</td>
+                        <td>重庆多雾，成都温差大</td>
+                    </tr>
+                    <tr>
+                        <td>折叠伞</td>
+                        <td>防雨防晒</td>
+                    </tr>
+                    <tr>
+                        <td>舒适鞋</td>
+                        <td>日均步数2万+</td>
+                    </tr>
+                    <tr>
+                        <td>现金</td>
+                        <td>300-500元（小额支付）</td>
+                    </tr>
+                    <tr>
+                        <td class="cat">预约类</td>
+                        <td>景点预约</td>
+                        <td><a id="reservation-toggle" class="reservation-link">详情</a></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div id="preparation-note" class="note">
+                <strong>注意：</strong> 成都博物馆和武侯祠需提前预约，特别是周末和节假日
+            </div>
+
+            <div id="reservation-details" class="reservation-details">
+                <h3 class="gj-sec-title">景点预约详情</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>景点名称</th>
+                            <th>门票价格</th>
+                            <th>预约要求</th>
+                            <th>预约路径</th>
+                            <th>闭馆/闭园时间</th>
+                        </tr>
+                        <tr>
+                            <td>洪崖洞</td>
+                            <td>免费</td>
+                            <td>现场预约</td>
+                            <td>洪崖洞小程序</td>
+                            <td>23:00关灯</td>
+                        </tr>
+                        <tr>
+                            <td>湖广会馆</td>
+                            <td>25元</td>
+                            <td>当天预约</td>
+                            <td>公众号/现场</td>
+                            <td>18:00闭馆</td>
+                        </tr>
+                        <tr>
+                            <td>武侯祠</td>
+                            <td>50元</td>
+                            <td>提前1-3天预约</td>
+                            <td>"成都武侯祠"公众号</td>
+                            <td>18:00闭馆</td>
+                        </tr>
+                        <tr>
+                            <td>成都博物馆</td>
+                            <td>免费</td>
+                            <td>提前1-7天预约</td>
+                            <td>"成都博物馆"公众号</td>
+                            <td>周一闭馆</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="fcards">
+                <div class="fcard">
+                    <div class="fcard-head f-food">川渝美食</div>
+                    <ul class="f-food-l">
+                        <li>重庆火锅、小面、酸辣粉</li>
+                        <li>成都串串香、担担面</li>
+                        <li>特色小吃：毛血旺、兔头</li>
+                        <li>甜品：冰粉、凉糕、糍粑</li>
+                    </ul>
+                </div>
+                <div class="fcard">
+                    <div class="fcard-head f-sight">必游景点</div>
+                    <ul class="f-sight-l">
+                        <li>洪崖洞夜景</li>
+                        <li>解放碑步行街</li>
+                        <li>李子坝轻轨穿楼</li>
+                        <li>宽窄巷子</li>
+                        <li>武侯祠</li>
+                        <li>成都博物馆</li>
+                    </ul>
+                </div>
+                <div class="fcard">
+                    <div class="fcard-head f-culture">文化体验</div>
+                    <ul class="f-culture-l">
+                        <li>重庆湖广会馆</li>
+                        <li>成都川剧变脸</li>
+                        <li>青羊宫道教文化</li>
+                        <li>文殊院佛教文化</li>
+                        <li>武侯祠三国文化</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="gj-sec-title">重庆四川旅行小贴士</h3>
+            <div class="tips">
+                <p><strong>最佳旅行时间：</strong> 3月-5月和9月-11月是重庆四川最佳旅游季节，气候宜人。</p>
+                <p><strong>交通建议：</strong> 重庆推荐使用轻轨+滴滴组合，成都地铁发达，建议下载"天府通"APP扫码乘车。</p>
+                <p><strong>美食地图：</strong> 重庆推荐解放碑八一路好吃街，成都推荐建设路小吃街和魁星楼美食街。</p>
+                <p><strong>文化体验：</strong> 重庆可体验长江索道，成都可以观看川剧变脸表演。</p>
+                <p><strong>防坑提醒：</strong> 景区周边水果摊、特产店价格虚高，建议在超市购买特产。</p>
             </div>
         </div>
-    </div>
+    </section>
 
     <footer>
-        <div><span class="f-seal">川渝</span></div>
+        <div class="foot-seal">川渝</div>
         <p>© 2023 重庆四川旅游攻略 | 感受山城魔幻与天府之国的独特魅力</p>
         <p>温馨提示：本攻略基于实际行程整理 | 具体开放时间以景区公告为准</p>
         <p>巴山蜀水，美食之都，期待您的探索</p>
@@ -836,68 +980,75 @@ footer .f-seal{
 </div>
 
 <button class="back-to-top" id="backToTop" aria-label="回到顶部">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // 预约详情切换（与注意条互斥，与原稿逻辑一致）
-    const toggleLink = document.getElementById('reservation-toggle');
-    const details = document.getElementById('reservation-details');
-    const note = document.getElementById('preparation-note');
+    document.addEventListener('DOMContentLoaded', function() {
+        // 预约详情切换
+        const toggleLink = document.getElementById('reservation-toggle');
+        const details = document.getElementById('reservation-details');
+        const note = document.getElementById('preparation-note');
 
-    if (toggleLink && details && note) {
-        toggleLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            details.style.display = details.style.display === 'block' ? 'none' : 'block';
-            note.style.display = details.style.display === 'block' ? 'none' : 'block';
-        });
-    }
+        if (toggleLink && details && note) {
+            toggleLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                details.style.display = details.style.display === 'block' ? 'none' : 'block';
+                note.style.display = details.style.display === 'block' ? 'none' : 'block';
+            });
+        }
 
-    // 回到顶部（>300px 出现）
-    const backToTopBtn = document.getElementById('backToTop');
-    if (backToTopBtn) {
-        window.addEventListener('scroll', function() {
-            backToTopBtn.classList.toggle('visible', window.scrollY > 300);
-        });
-        backToTopBtn.addEventListener('click', function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
+        // 回到顶部功能
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', function() {
+                backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+            });
 
-    // 移动端日期导航（桌面端 CSS 强制全显，与原稿一致）
-    const dayBtns = document.querySelectorAll('.day-btn');
-    const daySections = document.querySelectorAll('.day-section');
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
 
-    if (dayBtns.length && daySections.length) {
-        dayBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                dayBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
+        // 移动端日期导航
+        const dayBtns = document.querySelectorAll('.day-btn');
+        const daySections = document.querySelectorAll('.day-section');
 
-                const day = this.dataset.day;
-                daySections.forEach(section => {
-                    section.classList.remove('active');
-                    if (section.id === `day${day}-section`) {
-                        section.classList.add('active');
-                    }
+        if (dayBtns.length && daySections.length) {
+            dayBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 更新按钮状态
+                    dayBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // 显示对应日期内容
+                    const day = this.dataset.day;
+                    daySections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === `day${day}-section`) {
+                            section.classList.add('active');
+                        }
+                    });
                 });
             });
-        });
-    }
+        }
 
-    // 滚动时隐藏返回首页按钮的文字（移动端）
-    const backHomeBtn = document.getElementById('backHome');
-    if (backHomeBtn) {
+        // 滚动时隐藏返回首页按钮的文字
+        const backHomeBtn = document.getElementById('backHome');
+        let lastScrollY = 0;
+
         window.addEventListener('scroll', function() {
-            if (window.scrollY > 50) {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > 50) {
                 backHomeBtn.classList.add('scrolled');
             } else {
                 backHomeBtn.classList.remove('scrolled');
             }
+
+            lastScrollY = currentScrollY;
         });
-    }
-});
+    });
 </script>
 </body>
 </html>

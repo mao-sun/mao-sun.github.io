@@ -2,754 +2,1049 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>南京2天1晚旅游攻略</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   南京 · 地域设计系统「过城门」
-   母题：城门 / 城墙砖 / 梧桐大道 / 黄昏
-   结构：两日 = 两道城门，行程沿一条竖直大道笔直行进
-   ============================================================ */
-:root{
-  --paper:#F5F2EA;
-  --paper-hi:#FDFAF1;
-  --card:#FFFDF6;
-  --ink:#262019;
-  --ink-soft:#6E6455;
-  --ink-faint:#A2937D;
+    :root {
+        --paper: #F6F1E7;          /* 纸色 */
+        --paper-deep: #EFE8D7;     /* 附录笺纸 */
+        --interleaf-bg: #EDE4CF;   /* 插页纸色 */
+        --ink: #2C2721;            /* 墨色 */
+        --ink-soft: #5A5348;
+        --ink-faint: #8A8172;
+        --brick: #6B6157;          /* 城墙砖灰 */
+        --brick-deep: #4C443B;
+        --gold: #B8892B;           /* 梧桐金 */
+        --gold-soft: rgba(184,137,43,.14);
+        --line: #D8CFBC;
+        --seal: #A8402F;           /* 印泥（降饱和朱砂） */
+        --hero-1: #221810;
+        --hero-2: #43301D;
+        --hero-3: #6E5227;
+        --hero-ink: #F3E9D2;
+    }
 
-  --brick:#6B6157;        /* 城墙砖灰 */
-  --brick-deep:#453B31;
-  --brick-ink:#2E2620;
-  --gold:#B8892B;         /* 梧桐金 */
-  --gold-hi:#D9A441;
-  --gold-deep:#8A6414;
-  --seal:#C0422F;         /* 朱砂，仅印章 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  --rule:rgba(38,32,25,.14);
-  --rule-strong:rgba(38,32,25,.30);
-  --font-title:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',serif;
-  --font-body:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
-  --gut:clamp(20px,5vw,56px);
-  --wrap:1080px;
-  --axis-x:128px;         /* 大道轴线列宽 */
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--font-body);
-  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
-    transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
-.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
+    body {
+        font-family: 'Noto Sans SC', sans-serif;
+        background: #E9E2D2;
+        color: var(--ink);
+        line-height: 1.75;
+        min-height: 100vh;
+    }
 
-/* ============================================================
-   HERO · 黄昏的城（深棕墨 → 城砖褐 → 梧桐金余晖 → 纸色）
-   ============================================================ */
-.hero{position:relative;overflow:hidden;color:#F7EFDC;
-  background:linear-gradient(180deg,#1D1409 0%,#332412 30%,#5C3E20 55%,#96702C 76%,#D9A441 90%,var(--paper) 100%)}
-.hero .back{position:absolute;top:clamp(16px,3vw,28px);left:var(--gut);z-index:6;
-  display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:3px;
-  background:rgba(24,15,5,.32);border:1px solid rgba(247,239,220,.38);color:#F7EFDC;
-  text-decoration:none;font-size:13px;letter-spacing:.06em;transition:background .25s ease,transform .25s ease}
-.hero .back:hover{background:rgba(24,15,5,.52);transform:translateY(-2px)}
-/* 印章「金陵」 */
-.hero .seal{position:absolute;right:var(--gut);top:clamp(58px,9vw,88px);z-index:5;
-  width:74px;height:74px;background:var(--seal);border-radius:5px;
-  display:grid;place-items:center;transform:rotate(3deg);
-  box-shadow:0 6px 22px rgba(0,0,0,.35)}
-.hero .seal span{font-family:var(--font-title);font-weight:700;color:#FFF6E3;
-  font-size:1.72rem;line-height:1.08;writing-mode:vertical-rl;letter-spacing:.06em}
-.hero .inner{position:relative;z-index:4;max-width:var(--wrap);margin:0 auto;width:100%;
-  padding:clamp(86px,13vw,128px) var(--gut) clamp(120px,17vw,190px)}
-.hero .eyebrow{font-size:11px;letter-spacing:.34em;color:rgba(247,239,220,.72);
-  display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.hero .eyebrow::after{content:"";width:46px;height:1px;background:rgba(247,239,220,.45)}
-.hero h1{font-family:var(--font-title);font-weight:700;color:#FBF4E2;
-  font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.06;letter-spacing:.05em;
-  text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hero h1 .dur{font-size:.38em;font-weight:400;letter-spacing:.22em;color:var(--gold-hi);
-  margin-left:16px;white-space:nowrap}
-.hero .sub{margin-top:16px;color:rgba(247,239,220,.85);font-weight:300;
-  font-size:clamp(.98rem,1.9vw,1.14rem);max-width:34em;letter-spacing:.03em}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vw,26px)}
-.hero .meta span{font-size:12px;letter-spacing:.08em;color:#F3E7C8;
-  padding:5px 13px;border-radius:2px;background:rgba(29,20,9,.34);
-  border:1px solid rgba(247,239,220,.30)}
-.hero .cityscape{position:absolute;left:0;right:0;bottom:-2px;width:100%;
-  height:clamp(150px,24vw,270px);z-index:2;pointer-events:none}
+    .container {
+        max-width: 880px;
+        margin: 0 auto;
+        background: var(--paper);
+        box-shadow: 0 5px 30px rgba(60,48,30,.18);
+        position: relative;
+        overflow: hidden;
+    }
 
-/* ============================================================
-   地面与章节
-   ============================================================ */
-.ground{position:relative;z-index:3;background:var(--paper)}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-main{padding:clamp(10px,2vw,20px) 0 clamp(52px,7vw,88px)}
+    /* ---------- 返回上页 ---------- */
+    .back-to-home {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        z-index: 100;
+        background: rgba(246,241,231,.95);
+        color: var(--brick-deep);
+        border: 1px solid var(--brick);
+        padding: 7px 16px;
+        border-radius: 30px;
+        font-weight: 500;
+        font-size: .88rem;
+        text-decoration: none;
+        box-shadow: 0 3px 10px rgba(60,48,30,.18);
+        transition: all .25s ease;
+    }
+    .back-to-home:hover { background: var(--brick); color: var(--paper); }
 
-/* 题字带 */
-.motto{display:flex;align-items:center;gap:18px;justify-content:center;
-  padding:clamp(22px,4vw,34px) 0 clamp(6px,1.5vw,12px)}
-.motto::before,.motto::after{content:"";flex:1;max-width:220px;height:1px;background:var(--rule-strong)}
-.motto i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
-.motto p{font-family:var(--font-title);font-weight:700;letter-spacing:.3em;
-  font-size:clamp(1.05rem,3vw,1.5rem);color:var(--brick-ink);white-space:nowrap}
+    /* ---------- Hero（扉页） ---------- */
+    header.title-page {
+        background: linear-gradient(155deg, var(--hero-1) 0%, var(--hero-2) 58%, var(--hero-3) 130%);
+        color: var(--hero-ink);
+        text-align: center;
+        padding: 46px 22px 40px;
+        position: relative;
+    }
+    header.title-page::after {  /* 城墙垛口剪影，压在扉页下沿 */
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 10px;
+        background:
+            repeating-linear-gradient(90deg, rgba(16,10,5,.85) 0 30px, transparent 30px 46px) top / 100% 5px no-repeat,
+            linear-gradient(rgba(16,10,5,.85), rgba(16,10,5,.85)) bottom / 100% 5px no-repeat;
+    }
+    .seal {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        width: 46px;
+        height: 46px;
+        background: var(--seal);
+        color: #F6EDE0;
+        font-family: 'Noto Serif SC', serif;
+        font-weight: 700;
+        font-size: 1.02rem;
+        line-height: 1.15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 5px;
+        transform: rotate(3deg);
+        box-shadow: 0 2px 6px rgba(0,0,0,.35);
+        letter-spacing: 2px;
+        padding-left: 2px;
+    }
+    header.title-page h1 {
+        font-family: 'Noto Serif SC', serif;
+        font-weight: 900;
+        font-size: clamp(1.65rem, 4.6vw, 2.45rem);
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+    }
+    header.title-page .subtitle {
+        font-weight: 300;
+        font-size: clamp(.9rem, 2vw, 1.02rem);
+        opacity: .88;
+        letter-spacing: 1px;
+    }
+    .title-verse {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font-family: 'Noto Serif SC', serif;
+        font-size: clamp(1rem, 2.4vw, 1.2rem);
+        letter-spacing: 4px;
+        color: #E4C87F;
+    }
+    .title-verse::before, .title-verse::after {
+        content: "";
+        width: min(90px, 18vw);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(228,200,127,.75));
+    }
+    .title-verse::after { background: linear-gradient(90deg, rgba(228,200,127,.75), transparent); }
 
-.sec{margin-top:clamp(46px,7vw,80px);scroll-margin-top:20px}
-.sec-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding-bottom:14px;border-bottom:2px solid var(--brick-ink);margin-bottom:clamp(20px,3.5vw,30px)}
-.sec-h .no{width:34px;height:34px;flex:none;display:grid;place-items:center;
-  background:var(--brick-ink);color:#F3E7C8;font-family:var(--font-title);
-  font-weight:700;font-size:1rem;border-radius:2px}
-.sec-h h2{font-family:var(--font-title);font-size:clamp(1.3rem,2.8vw,1.85rem);
-  font-weight:700;letter-spacing:.05em}
-.sec-h .en{margin-left:auto;font-size:11px;letter-spacing:.3em;color:var(--ink-faint)}
+    /* ---------- 移动端 DAY 导航 ---------- */
+    .mobile-day-nav {
+        display: none;
+    }
 
-/* ============================================================
-   城门告示（准备事项 / 预约）——直角面板 · 砖线表头 · 门钉
-   ============================================================ */
-.board{border:2px solid var(--brick-ink);border-radius:3px;background:var(--paper-hi);
-  box-shadow:6px 6px 0 rgba(69,59,49,.14);overflow:hidden}
-.board-h{display:flex;align-items:center;gap:14px;background:var(--brick-ink);
-  color:#F3E7C8;padding:12px 20px}
-.board-h h3{font-family:var(--font-title);font-size:1.08rem;font-weight:700;letter-spacing:.14em}
-.studs{display:flex;gap:7px;margin-left:auto}
-.studs i{width:7px;height:7px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#F0DFB8,var(--gold) 70%)}
-.tbl-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{border:1px solid var(--rule);padding:10px 14px;font-size:.94rem;text-align:left;vertical-align:top}
-thead th{background:rgba(107,97,87,.14);font-weight:600;letter-spacing:.06em;
-  border-bottom:2px solid var(--brick);white-space:nowrap}
-td.cat{background:rgba(184,137,43,.09);font-weight:600;text-align:center;
-  white-space:nowrap;width:88px;color:var(--brick-ink)}
-td.item{font-weight:500;white-space:nowrap;width:130px}
-td.note-c{color:var(--ink-soft);font-weight:300}
-.toggle-link{color:var(--gold-deep);font-weight:600;text-decoration:none;
-  border-bottom:1px solid var(--gold);padding-bottom:1px;cursor:pointer}
-.toggle-link:hover{color:var(--seal);border-color:var(--seal)}
-.note-strip{margin-top:16px;border:1px solid var(--gold);border-left:5px solid var(--gold);
-  background:rgba(184,137,43,.08);border-radius:2px;padding:13px 18px;
-  font-size:.95rem;font-weight:300}
-.note-strip b{font-weight:600;color:var(--gold-deep)}
-.resv{margin-top:16px}
-.resv td:first-child{font-weight:500}
-.resv .free{color:var(--gold-deep);font-weight:600}
+    /* ---------- 章节（行程正文） ---------- */
+    main { padding: 8px 0 0; }
 
-/* ============================================================
-   特色四牌（美食 / 必游 / 伴手礼 / 文化体验）
-   ============================================================ */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.feat-card{border:1.5px solid var(--brick-ink);border-radius:3px;background:var(--card);
-  box-shadow:5px 5px 0 rgba(69,59,49,.12);overflow:hidden}
-.feat-card header{display:flex;align-items:center;gap:10px;
-  background:rgba(107,97,87,.12);border-bottom:2px solid var(--brick);
-  padding:11px 18px}
-.feat-card header .studs{margin-left:auto}
-.feat-card header .studs i{width:6px;height:6px}
-.feat-card h3{font-family:var(--font-title);font-size:1.12rem;font-weight:700;letter-spacing:.1em}
-.feat-card ul{list-style:none;padding:14px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
-.feat-card li{position:relative;padding-left:17px;font-weight:300;font-size:.97rem}
-.feat-card li::before{content:"";position:absolute;left:1px;top:.62em;
-  width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+    .chapter {
+        padding: 30px 34px 6px;
+    }
+    .chapter-head {
+        text-align: center;
+        margin-bottom: 6px;
+    }
+    .chapter-head h2 {
+        font-family: 'Noto Serif SC', serif;
+        font-weight: 700;
+        font-size: clamp(1.35rem, 3vw, 1.65rem);
+        color: var(--brick-deep);
+        letter-spacing: 2px;
+        display: inline-block;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--gold);
+    }
+    .route-string {
+        margin-top: 10px;
+        font-size: .86rem;
+        color: var(--ink-faint);
+        letter-spacing: .5px;
+        line-height: 1.9;
+    }
+    .field-legend {
+        text-align: center;
+        font-size: .76rem;
+        color: var(--ink-faint);
+        letter-spacing: 2px;
+        margin: 4px 0 2px;
+    }
 
-/* ============================================================
-   移动端 DAY 导航（仅小屏；两天始终可见，同原页行为）
-   ============================================================ */
-.mobile-day-nav{display:none;gap:10px;justify-content:center;margin:0 0 8px}
-.day-btn{flex:1;max-width:220px;padding:12px 10px;cursor:pointer;border-radius:2px;
-  border:2px solid var(--brick-ink);background:var(--paper-hi);color:var(--brick-ink);
-  font-family:var(--font-title);font-weight:700;font-size:1rem;letter-spacing:.18em;
-  transition:background .25s ease,color .25s ease}
-.day-btn.active{background:var(--brick-ink);color:#F3E7C8}
-@media (max-width:768px){ .mobile-day-nav{display:flex} }
+    /* 路线叙事：一根细线串起站点 */
+    .stops {
+        position: relative;
+        margin-top: 10px;
+    }
+    .stops::before {
+        content: "";
+        position: absolute;
+        left: 77px;
+        top: 14px;
+        bottom: 14px;
+        width: 2px;
+        background: linear-gradient(to bottom, rgba(184,137,43,.15), rgba(184,137,43,.65) 12%, rgba(107,97,87,.6) 88%, rgba(107,97,87,.12));
+        border-radius: 2px;
+    }
+    .stop {
+        display: grid;
+        grid-template-columns: 62px 30px 1fr;
+        padding: 13px 0;
+        position: relative;
+    }
+    .stop .time-margin {
+        font-family: 'Noto Serif SC', serif;
+        font-size: .98rem;
+        font-weight: 600;
+        color: var(--brick);
+        text-align: right;
+        padding-top: 3px;
+        letter-spacing: .5px;
+    }
+    .stop .node {
+        width: 11px;
+        height: 11px;
+        border: 2px solid var(--gold);
+        background: var(--paper);
+        border-radius: 50%;
+        margin: 7px auto 0;
+        position: relative;
+        z-index: 1;
+    }
+    .stop .time-inline { display: none; }
+    .stop .place {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.14rem;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 1px;
+        line-height: 1.5;
+    }
+    .stop .act {
+        color: var(--ink-soft);
+        font-size: .95rem;
+        margin-top: 1px;
+    }
+    .budget {
+        display: inline-block;
+        background: var(--gold-soft);
+        border: 1px solid rgba(184,137,43,.45);
+        color: #7A5C14;
+        border-radius: 4px;
+        padding: 0 7px;
+        margin-left: 6px;
+        font-size: .85rem;
+        font-weight: 500;
+        line-height: 1.6;
+        vertical-align: 1px;
+    }
+    .stop .trans {
+        font-size: .83rem;
+        color: var(--ink-faint);
+        margin-top: 1px;
+        letter-spacing: .3px;
+    }
 
-/* ============================================================
-   城门（每一天一道门）+ 大道（竖直中轴 · 时间牌 · 单侧站点卡）
-   ============================================================ */
-.day-section{margin-top:clamp(38px,6vw,64px)}
-.day-section:first-of-type{margin-top:8px}
-.gate{position:relative}
-.crenel{height:16px;
-  background:
-    linear-gradient(var(--brick-deep),var(--brick-deep)) left bottom/100% 7px no-repeat,
-    repeating-linear-gradient(90deg,var(--brick-deep) 0 18px,transparent 18px 32px) left top/100% 9px repeat-x}
-.beam{background:linear-gradient(180deg,#57493A,var(--brick-deep) 55%,#3B322A);
-  padding:24px 16px 26px;text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.plaque{display:inline-block;background:var(--paper-hi);border:2px solid var(--gold);
-  outline:1px solid rgba(38,32,25,.35);outline-offset:4px;border-radius:2px;
-  padding:10px 34px 12px;min-width:min(430px,86%)}
-.plaque .p-day{display:block;font-size:11px;letter-spacing:.42em;color:var(--gold-deep);font-weight:600}
-.plaque .p-theme{display:block;font-family:var(--font-title);font-weight:700;
-  font-size:clamp(1.3rem,3.4vw,1.7rem);letter-spacing:.14em;color:var(--brick-ink);margin-top:3px}
-.arch{display:block;width:100%;height:42px;margin-top:2px}
-.route-line{text-align:center;font-size:.86rem;letter-spacing:.12em;color:var(--ink-soft);
-  margin-top:2px;font-weight:300}
-.route-line b{color:var(--gold-deep);font-weight:600}
+    /* ---------- 途中插页（原特色卡整组平移） ---------- */
+    .interleaf {
+        background: var(--interleaf-bg);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin: 26px 0 4px;
+        padding: 24px 34px 26px;
+        position: relative;
+    }
+    .interleaf::before {
+        content: "途中插页";
+        position: absolute;
+        top: -9px;
+        right: 30px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        color: var(--ink-faint);
+        font-size: .68rem;
+        letter-spacing: 3px;
+        padding: 0 8px 0 11px;
+        line-height: 18px;
+    }
+    .interleaf h3 {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: var(--brick-deep);
+        letter-spacing: 3px;
+        text-align: center;
+        margin-bottom: 14px;
+    }
+    .interleaf h3::after {
+        content: "";
+        display: block;
+        width: 44px;
+        height: 2px;
+        background: var(--gold);
+        margin: 8px auto 0;
+    }
+    .interleaf ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 34px;
+        max-width: 620px;
+        margin: 0 auto;
+    }
+    .interleaf li {
+        padding: 3px 0 3px 18px;
+        position: relative;
+        font-size: .96rem;
+        color: var(--ink-soft);
+    }
+    .interleaf li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 13px;
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        opacity: .8;
+    }
 
-/* 大道：轴线 + 梧桐叶影点纹 */
-.road{position:relative;margin-top:clamp(20px,3.5vw,30px);
-  padding:8px 0 6px;
-  background-image:radial-gradient(rgba(184,137,43,.13) 2.2px,transparent 2.9px);
-  background-size:30px 30px;background-position:8px 4px}
-.road::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--axis-x) / 2);
-  width:3px;transform:translateX(-50%);
-  background:linear-gradient(180deg,var(--brick),var(--brick-deep));opacity:.55}
-.road::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--axis-x) / 2 + 7px);
-  width:1px;background:var(--gold);opacity:.35}
-.stop{display:flex;align-items:stretch;position:relative;padding:10px 0}
-.stop .timecell{flex:0 0 var(--axis-x);display:flex;justify-content:center;align-items:flex-start;
-  padding-top:14px;position:relative;z-index:1}
-.tp{display:inline-block;background:var(--brick-ink);color:#F3E7C8;border-radius:2px;
-  font-weight:600;font-size:.98rem;letter-spacing:.06em;padding:5px 13px;
-  box-shadow:0 0 0 6px var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
-.scard{flex:1;margin-left:26px;background:var(--card);border:1px solid var(--rule-strong);
-  border-left:4px solid var(--gold);border-radius:2px;
-  padding:15px 20px 13px;box-shadow:4px 4px 0 rgba(69,59,49,.10)}
-.stop:last-child .scard{border-left-color:var(--brick)}
-.s-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.s-top h4{font-family:var(--font-title);font-size:1.18rem;font-weight:700;letter-spacing:.04em}
-.budget{font-size:.8rem;font-weight:600;letter-spacing:.05em;padding:2px 10px;border-radius:2px;
-  background:rgba(184,137,43,.15);color:var(--gold-deep);border:1px solid rgba(184,137,43,.4)}
-.budget.free{background:rgba(107,97,87,.10);color:var(--ink-soft);border-color:var(--rule)}
-.s-act{margin-top:5px;font-weight:300;color:var(--ink-soft);font-size:.97rem}
-.s-meta{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule-strong);
-  display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.85rem;color:var(--ink-faint);letter-spacing:.04em}
-.s-meta b{font-weight:500;color:var(--ink-soft)}
+    /* ---------- 章末注脚 ---------- */
+    .endnotes {
+        margin: 20px 0 8px;
+        padding: 16px 20px 6px;
+        border-top: 1px dashed var(--brick);
+        position: relative;
+    }
+    .endnotes::before {
+        content: "章末注脚";
+        position: absolute;
+        top: -9px;
+        left: 14px;
+        background: var(--paper);
+        color: var(--ink-faint);
+        font-size: .68rem;
+        letter-spacing: 3px;
+        padding: 0 8px 0 11px;
+        line-height: 18px;
+    }
+    .endnotes h3 {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--brick-deep);
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+    .endnotes ul { list-style: none; }
+    .endnotes li {
+        font-size: .9rem;
+        color: var(--ink-soft);
+        padding: 2px 0 2px 16px;
+        position: relative;
+        line-height: 1.8;
+    }
+    .endnotes li::before {
+        content: "·";
+        position: absolute;
+        left: 2px;
+        color: var(--gold);
+        font-weight: 700;
+    }
+    .endnote-note {
+        font-size: .9rem;
+        color: var(--ink-soft);
+        background: rgba(107,97,87,.07);
+        border-left: 3px solid var(--brick);
+        padding: 10px 14px;
+        margin: 12px 0 10px;
+        line-height: 1.8;
+    }
 
-/* 当日小贴士（小告示） */
-.day-tips{margin-top:22px;margin-left:calc(var(--axis-x) + 26px);
-  border:1.5px solid var(--brick-ink);border-radius:2px;background:var(--paper-hi);
-  box-shadow:5px 5px 0 rgba(69,59,49,.12);padding:18px 22px 16px}
-.day-tips h5{font-family:var(--font-title);font-size:1.05rem;font-weight:700;
-  letter-spacing:.12em;color:var(--brick-ink);padding-bottom:9px;
-  border-bottom:2px solid var(--brick);margin-bottom:11px}
-.day-tips ul{list-style:none}
-.day-tips li{position:relative;padding-left:17px;font-weight:300;font-size:.95rem;margin-top:6px}
-.day-tips li::before{content:"";position:absolute;left:1px;top:.62em;
-  width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
-.day-tips li b{font-weight:600}
-.guide{margin-top:13px;border-left:4px solid var(--brick);background:rgba(107,97,87,.07);
-  padding:11px 16px;font-weight:300;font-size:.95rem}
-.guide b{font-weight:600;color:var(--brick-ink)}
+    /* ---------- 归途注脚（收尾小贴士） ---------- */
+    .homeward {
+        padding: 26px 34px 8px;
+    }
+    .homeward h2 {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--brick-deep);
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 14px;
+    }
+    .homeward .note-box {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+    }
+    .homeward p {
+        font-size: .94rem;
+        color: var(--ink-soft);
+        margin-bottom: 10px;
+        line-height: 1.85;
+    }
+    .gold-highlight {
+        border: 1px solid rgba(184,137,43,.55);
+        background: var(--gold-soft);
+        padding: 0 8px;
+        border-radius: 4px;
+        font-weight: 600;
+        color: #7A5C14;
+        display: inline-block;
+        margin: 0 3px;
+        line-height: 1.6;
+    }
 
-/* ============================================================
-   收尾小贴士四牌
-   ============================================================ */
-.closing{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.close-card{border:1.5px solid var(--brick-ink);border-radius:2px;background:var(--card);
-  padding:18px 22px;box-shadow:5px 5px 0 rgba(69,59,49,.12)}
-.close-card h3{font-family:var(--font-title);font-size:1.08rem;font-weight:700;
-  letter-spacing:.1em;color:var(--brick-ink);display:flex;align-items:center;gap:10px}
-.close-card h3::after{content:"";flex:1;height:1px;background:var(--rule-strong)}
-.close-card p{margin-top:9px;font-weight:300;font-size:.96rem;color:var(--ink-soft)}
-.close-card p b{font-weight:600;color:var(--ink)}
+    /* ---------- 行前笺（附录） ---------- */
+    .appendix-wrap { padding: 26px 34px 36px; }
+    .appendix {
+        background: var(--paper-deep);
+        border: 1px solid var(--brick);
+        outline: 1px solid rgba(107,97,87,.4);
+        outline-offset: 5px;
+        padding: 26px 28px 28px;
+        position: relative;
+    }
+    .appendix-title {
+        text-align: center;
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.35rem;
+        font-weight: 900;
+        letter-spacing: 8px;
+        padding-left: 8px;
+        color: var(--brick-deep);
+        margin-bottom: 4px;
+    }
+    .appendix-sub {
+        text-align: center;
+        font-size: .78rem;
+        color: var(--ink-faint);
+        letter-spacing: 3px;
+        margin-bottom: 18px;
+    }
+    .appendix h2 {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--brick-deep);
+        letter-spacing: 1px;
+        margin: 6px 0 12px;
+    }
+    .appendix h3.detail-title {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--brick-deep);
+        margin-bottom: 12px;
+    }
+    .table-container { overflow-x: auto; }
+    .appendix table {
+        width: 100%;
+        min-width: 560px;
+        border-collapse: collapse;
+        background: rgba(255,255,255,.35);
+    }
+    .appendix th, .appendix td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        font-size: .94rem;
+    }
+    .appendix th {
+        background: var(--brick);
+        color: #FBF7EC;
+        font-weight: 600;
+        white-space: nowrap;
+        letter-spacing: 1px;
+    }
+    .appendix tr:last-child td { border-bottom: none; }
+    .note {
+        background: rgba(168,64,47,.06);
+        border-left: 4px solid var(--seal);
+        padding: 13px 16px;
+        margin: 18px 0 4px;
+        font-size: .93rem;
+        color: var(--ink-soft);
+    }
+    .reservation-link {
+        color: #7A5C14;
+        font-weight: 700;
+        cursor: pointer;
+        border-bottom: 2px dotted var(--gold);
+        text-decoration: none;
+    }
+    .reservation-link:hover { color: var(--seal); }
+    .reservation-details {
+        display: none;
+        margin-top: 20px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,.3);
+        padding: 18px;
+    }
 
-/* ============================================================
-   页脚 / 回顶
-   ============================================================ */
-footer{border-top:2px solid var(--brick-ink);margin-top:clamp(52px,8vw,84px)}
-footer .fin{max-width:var(--wrap);margin:0 auto;padding:28px var(--gut) 46px;
-  font-size:.88rem;font-weight:300;line-height:2.05;color:var(--ink-faint);letter-spacing:.04em}
-footer .fin .song{font-family:var(--font-title);color:var(--brick);letter-spacing:.24em}
-.back-to-top{position:fixed;right:22px;bottom:22px;z-index:50;width:46px;height:46px;
-  border-radius:2px;border:2px solid var(--brick-ink);background:var(--brick-ink);
-  color:#F3E7C8;cursor:pointer;display:grid;place-items:center;
-  opacity:0;pointer-events:none;transform:translateY(8px);
-  transition:opacity .3s ease,transform .3s ease;box-shadow:4px 4px 0 rgba(69,59,49,.25)}
-.back-to-top.visible{opacity:1;pointer-events:auto;transform:none}
-.back-to-top:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
+    /* ---------- 页脚 ---------- */
+    footer {
+        text-align: center;
+        padding: 24px 20px 26px;
+        background: linear-gradient(150deg, #241A12, #3A2A1A);
+        color: #D9CDB4;
+        font-size: .9rem;
+        line-height: 1.9;
+    }
+    footer p:first-child { color: #F0E5CB; }
 
-/* ============================================================
-   响应式
-   ============================================================ */
-@media (max-width:860px){
-  .feat,.closing{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  :root{--axis-x:62px}
-  .hero .seal{width:56px;height:56px;top:64px}
-  .hero .seal span{font-size:1.28rem}
-  .hero h1 .dur{display:block;margin:10px 0 0}
-  .tp{font-size:.8rem;padding:4px 7px;box-shadow:0 0 0 5px var(--paper)}
-  .scard{margin-left:15px;padding:13px 15px 11px}
-  .s-top h4{font-size:1.05rem}
-  .day-tips{margin-left:0}
-  .plaque{padding:9px 18px 11px}
-  th,td{padding:8px 10px;font-size:.88rem}
-  .motto p{letter-spacing:.18em}
-}
+    /* ---------- 回到顶部 ---------- */
+    .back-to-top {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        background: var(--brick-deep);
+        color: #F3E9D2;
+        font-size: 1.15rem;
+        cursor: pointer;
+        z-index: 1000;
+        opacity: 0;
+        transform: translateY(90px);
+        transition: all .3s ease;
+        box-shadow: 0 4px 12px rgba(60,48,30,.3);
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--brick); }
+
+    /* ---------- 桌面端 ---------- */
+    @media (min-width: 769px) {
+        .day-section { display: block !important; }
+        .mobile-day-nav { display: none !important; }
+    }
+
+    /* ---------- 移动端 ---------- */
+    @media (max-width: 768px) {
+        .mobile-day-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+            margin: 14px 16px 2px;
+            padding: 9px;
+            background: rgba(246,241,231,.96);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(60,48,30,.12);
+        }
+        .day-btn {
+            flex: 1;
+            max-width: 160px;
+            padding: 9px 10px;
+            background: transparent;
+            border: 1px solid var(--brick);
+            border-radius: 7px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: .92rem;
+            color: var(--brick-deep);
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        .day-btn.active {
+            background: var(--brick);
+            color: #FBF7EC;
+        }
+        .chapter { padding: 24px 18px 4px; }
+        .interleaf { padding: 22px 18px 24px; }
+        .interleaf ul { grid-template-columns: 1fr; }
+        .homeward { padding: 22px 18px 4px; }
+        .appendix-wrap { padding: 20px 14px 28px; }
+        .appendix { padding: 20px 14px 22px; }
+        .appendix th, .appendix td { padding: 9px 10px; font-size: .88rem; }
+
+        /* 路径线移到左缘，时间改为行内注 */
+        .stops::before { left: 9px; }
+        .stop {
+            grid-template-columns: 22px 1fr;
+            padding: 11px 0;
+        }
+        .stop .time-margin { display: none; }
+        .stop .node { margin-top: 8px; }
+        .stop .time-inline {
+            display: block;
+            font-family: 'Noto Serif SC', serif;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+        .stop .place { font-size: 1.06rem; }
+        .seal { width: 40px; height: 40px; font-size: .9rem; top: 14px; right: 14px; }
+        header.title-page { padding: 38px 16px 34px; }
+        .back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+    }
 </style>
 </head>
 <body>
+<a href="../EastChina/EastChina-Jiangsu.html" class="back-to-home"><span>返回上页</span></a>
 
-<!-- ================= HERO · 黄昏的城 ================= -->
-<header class="hero">
-  <a class="back" href="../EastChina/EastChina-Jiangsu.html">
-    <svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-    返回上页
-  </a>
-  <div class="seal" aria-hidden="true"><span>金陵</span></div>
-  <div class="inner">
-    <p class="eyebrow">中国 · 华东 · 江苏</p>
-    <h1>南京<span class="dur">2 天 1 晚</span></h1>
-    <p class="sub">六朝古都的历史沉淀与现代都市的完美融合</p>
-    <div class="meta">
-      <span>最佳季节 3-5 月 · 9-11 月</span>
-      <span>地铁一日票 18 元</span>
-      <span>秋日梧桐</span>
+<div class="container">
+    <header class="title-page">
+        <div class="seal">金陵</div>
+        <h1>南京2天1晚旅游攻略</h1>
+        <p class="subtitle">六朝古都的历史沉淀与现代都市的完美融合</p>
+        <div class="title-verse">金陵帝王州 · 江南佳丽地</div>
+    </header>
+
+    <div class="mobile-day-nav">
+        <button class="day-btn active" data-day="1">DAY 1</button>
+        <button class="day-btn" data-day="2">DAY 2</button>
     </div>
-  </div>
-  <svg class="cityscape" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <!-- 落日 -->
-    <circle cx="330" cy="118" r="86" fill="#E9BC55" opacity=".16"/>
-    <circle cx="330" cy="118" r="50" fill="#E9BC55" opacity=".8"/>
-    <!-- 远山 -->
-    <path d="M0,300 L0,242 L210,200 L430,236 L690,192 L930,232 L1150,204 L1440,244 L1440,300 Z" fill="#3A2A17" opacity=".55"/>
-    <!-- 梧桐冠影（左） -->
-    <g fill="#17100A">
-      <rect x="118" y="196" width="9" height="66"/>
-      <circle cx="86" cy="182" r="42"/><circle cx="140" cy="168" r="48"/><circle cx="188" cy="188" r="36"/>
-    </g>
-    <!-- 梧桐冠影（右） -->
-    <g fill="#17100A">
-      <rect x="1276" y="200" width="9" height="62"/>
-      <circle cx="1248" cy="188" r="36"/><circle cx="1296" cy="174" r="44"/><circle cx="1340" cy="192" r="32"/>
-    </g>
-    <!-- 城墙：垛口 + 墙体 -->
-    <line x1="0" y1="252" x2="1440" y2="252" stroke="#17100A" stroke-width="15" stroke-dasharray="22 15"/>
-    <rect x="0" y="262" width="1440" height="38" fill="#17100A"/>
-    <!-- 城门楼 -->
-    <g fill="#17100A">
-      <rect x="856" y="222" width="248" height="40"/>
-      <rect x="892" y="164" width="176" height="60"/>
-      <polygon points="876,166 1084,166 1040,136 920,136"/>
-      <rect x="922" y="106" width="116" height="32"/>
-      <polygon points="906,108 1054,108 1022,82 938,82"/>
-    </g>
-    <!-- 门洞（透出的灯火） -->
-    <path d="M952,300 L952,272 A28,28 0 0 1 1008,272 L1008,300 Z" fill="#E9BC55" opacity=".92"/>
-  </svg>
-</header>
 
-<div class="ground">
-  <div class="wrap">
     <main>
+        <!-- ================= 第一章 DAY1 ================= -->
+        <section class="chapter day-section active" id="day1-section">
+            <div class="chapter-head">
+                <h2>🗓️ DAY1 行程表</h2>
+                <p class="route-string">南京南站 → 喜马拉雅购物中心 → 酒店 → 南京博物院 → 梧桐大道 → 德基广场 → 夫子庙 → 秦淮河</p>
+                <p class="field-legend">时间 · 地点 · 活动内容/预算 · 交通方式/费用 · 交通耗时</p>
+            </div>
 
-      <!-- 题字带 -->
-      <div class="motto"><i></i><p>金陵帝王州 · 江南佳丽地</p><i></i></div>
+            <div class="stops">
+                <div class="stop">
+                    <div class="time-margin">12:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">12:30</span>
+                        <div class="place">南京南站</div>
+                        <div class="act">抵达南京<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：地铁1号线 · 交通耗时：10分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">13:00</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">13:00</span>
+                        <div class="place">喜马拉雅购物中心</div>
+                        <div class="act">午餐：南京大牌档<span class="budget">(80元)</span></div>
+                        <div class="trans">交通方式/费用：步行 · 交通耗时：5分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">14:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">14:30</span>
+                        <div class="place">酒店</div>
+                        <div class="act">办理入住<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：地铁 · 交通耗时：20分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">15:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">15:30</span>
+                        <div class="place">南京博物院</div>
+                        <div class="act">参观历史馆、特展馆<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：地铁2号线 · 交通耗时：25分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">17:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">17:30</span>
+                        <div class="place">梧桐大道</div>
+                        <div class="act">欣赏红叶日落<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：步行 · 交通耗时：15分钟</div>
+                    </div>
+                </div>
+            </div>
 
-      <!-- ================= 壹 · 准备事项（城门告示） ================= -->
-      <section class="sec" aria-label="准备事项">
-        <div class="sec-h">
-          <span class="no">壹</span>
-          <h2>准备事项</h2>
-          <span class="en">PREPARATION</span>
-        </div>
+            <div class="interleaf">
+                <h3>南京美食</h3>
+                <ul>
+                    <li>鸭血粉丝汤</li>
+                    <li>盐水鸭</li>
+                    <li>蟹黄汤包</li>
+                    <li>牛肉锅贴</li>
+                    <li>桂花糖芋苗</li>
+                    <li>赤豆元宵</li>
+                </ul>
+            </div>
 
-        <div class="board">
-          <div class="board-h">
-            <h3>出行告示</h3>
-            <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>类别</th><th>事项</th><th>说明/注意事项</th></tr>
-              </thead>
-              <tbody>
-                <tr><td class="cat">背包</td><td class="item">双肩包</td><td class="note-c">轻便出行，装随身物品</td></tr>
-                <tr><td class="cat">证件类</td><td class="item">身份证</td><td class="note-c">必备</td></tr>
-                <tr><td class="cat" rowspan="3">电子类</td><td class="item">充电宝</td><td class="note-c">≤100Wh（民航规定）</td></tr>
-                <tr><td class="item">充电器</td><td class="note-c">带Type-C接口</td></tr>
-                <tr><td class="item">耳机</td><td class="note-c">地铁/高铁使用</td></tr>
-                <tr><td class="cat" rowspan="4">日用类</td><td class="item">薄外套</td><td class="note-c">南京昼夜温差较大</td></tr>
-                <tr><td class="item">折叠伞</td><td class="note-c">防雨防晒</td></tr>
-                <tr><td class="item">舒适鞋</td><td class="note-c">日均步数1.5万+</td></tr>
-                <tr><td class="item">现金</td><td class="note-c">200-300元（小额支付）</td></tr>
-                <tr><td class="cat">预约类</td><td class="item">景点预约</td><td class="note-c"><a class="toggle-link" href="#" id="reservation-toggle">详情</a></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+            <div class="stops">
+                <div class="stop">
+                    <div class="time-margin">19:00</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">19:00</span>
+                        <div class="place">德基广场</div>
+                        <div class="act">购物休闲<span class="budget">(灵活)</span></div>
+                        <div class="trans">交通方式/费用：地铁2号线 · 交通耗时：15分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">20:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">20:30</span>
+                        <div class="place">夫子庙</div>
+                        <div class="act">晚餐：鸭血粉丝汤+蟹黄汤包<span class="budget">(50元)</span></div>
+                        <div class="trans">交通方式/费用：地铁3号线 · 交通耗时：20分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">21:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">21:30</span>
+                        <div class="place">秦淮河</div>
+                        <div class="act">夜游画舫<span class="budget">(80元)</span></div>
+                        <div class="trans">交通方式/费用：步行 · 交通耗时：5分钟</div>
+                    </div>
+                </div>
+            </div>
 
-        <p class="note-strip" id="preparation-note"><b>注意：</b>南京博物院和侵华日军南京大屠杀遇难同胞纪念馆需提前预约，特别是周末和节假日</p>
+            <div class="endnotes">
+                <h3>DAY1 小贴士</h3>
+                <ul>
+                    <li><strong>南京博物院</strong>建议提前预约，重点参观历史馆和特展馆</li>
+                    <li><strong>梧桐大道</strong>的最佳拍摄时间是日落前1小时，光线最美</li>
+                    <li><strong>秦淮河夜游</strong>建议选择东线，灯光效果更佳</li>
+                    <li>夫子庙附近小吃众多，推荐尝试<strong>鸭血粉丝汤</strong>和<strong>蟹黄汤包</strong></li>
+                </ul>
+                <div class="endnote-note">
+                    <strong>南京博物院攻略：</strong> 建议重点参观历史馆和特展馆，民国馆适合拍照。免费但需提前预约，周一闭馆。
+                </div>
+            </div>
+        </section>
 
-        <div class="board resv" id="reservation-details" style="display:none">
-          <div class="board-h">
-            <h3>景点预约详情</h3>
-            <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>景点名称</th><th>门票价格</th><th>预约要求</th><th>预约路径</th><th>闭馆/闭园时间</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>南京博物院</td><td class="free">免费</td><td>提前1-7天预约</td><td>"南京博物院"公众号</td><td>周一闭馆</td></tr>
-                <tr><td>侵华日军南京大屠杀遇难同胞纪念馆</td><td class="free">免费</td><td>提前1-7天预约</td><td>官网或公众号</td><td>周一闭馆</td></tr>
-                <tr><td>总统府</td><td>40元</td><td>提前1-3天预约</td><td>"南京总统府"公众号</td><td>17:00停止入场</td></tr>
-                <tr><td>秦淮河画舫</td><td>80元</td><td>当天预约</td><td>现场或在线平台</td><td>21:30末班船</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 贰 · 南京特色 ================= -->
-      <section class="sec" aria-label="南京特色">
-        <div class="sec-h">
-          <span class="no">贰</span>
-          <h2>南京特色</h2>
-          <span class="en">HIGHLIGHTS</span>
-        </div>
-
-        <div class="feat">
-          <div class="feat-card">
-            <header>
-              <h3>南京美食</h3>
-              <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </header>
+        <div class="interleaf">
+            <h3>必游景点</h3>
             <ul>
-              <li>鸭血粉丝汤</li>
-              <li>盐水鸭</li>
-              <li>蟹黄汤包</li>
-              <li>牛肉锅贴</li>
-              <li>桂花糖芋苗</li>
-              <li>赤豆元宵</li>
+                <li>南京博物院</li>
+                <li>梧桐大道</li>
+                <li>夫子庙秦淮河</li>
+                <li>总统府</li>
+                <li>玄武湖</li>
+                <li>中山陵</li>
             </ul>
-          </div>
-
-          <div class="feat-card">
-            <header>
-              <h3>必游景点</h3>
-              <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </header>
-            <ul>
-              <li>南京博物院</li>
-              <li>梧桐大道</li>
-              <li>夫子庙秦淮河</li>
-              <li>总统府</li>
-              <li>玄武湖</li>
-              <li>中山陵</li>
-            </ul>
-          </div>
-
-          <div class="feat-card">
-            <header>
-              <h3>特色伴手礼</h3>
-              <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </header>
-            <ul>
-              <li>盐水鸭真空包装</li>
-              <li>雨花石工艺品</li>
-              <li>云锦饰品</li>
-              <li>金陵金箔工艺品</li>
-              <li>南京剪纸</li>
-            </ul>
-          </div>
-
-          <div class="feat-card">
-            <header>
-              <h3>文化体验</h3>
-              <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </header>
-            <ul>
-              <li>夫子庙科举博物馆</li>
-              <li>老门东传统手工艺</li>
-              <li>南京云锦研究所</li>
-              <li>甘熙故居民俗体验</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 叁 · 两日行程（两道城门） ================= -->
-      <section class="sec" aria-label="两日行程">
-        <div class="sec-h">
-          <span class="no">叁</span>
-          <h2>两日行程</h2>
-          <span class="en">ITINERARY</span>
         </div>
 
-        <div class="mobile-day-nav">
-          <button class="day-btn active" data-day="1" type="button">DAY 1</button>
-          <button class="day-btn" data-day="2" type="button">DAY 2</button>
-        </div>
+        <!-- ================= 第二章 DAY2 ================= -->
+        <section class="chapter day-section" id="day2-section">
+            <div class="chapter-head">
+                <h2>🗓️ DAY2 行程表</h2>
+                <p class="route-string">酒店 → 总统府周边 → 龙吟九品 → 侵华日军南京大屠杀遇难同胞纪念馆 → 吾悦广场 → 晚餐 → 南京南站</p>
+                <p class="field-legend">时间 · 地点 · 活动内容/预算 · 交通方式/费用 · 交通耗时</p>
+            </div>
 
-        <!-- ===== 第一道门 · DAY 1 ===== -->
-        <div class="day-section" id="day1-section">
-          <div class="gate">
-            <div class="crenel" aria-hidden="true"></div>
-            <div class="beam">
-              <div class="plaque">
-                <span class="p-day">DAY 1</span>
-                <span class="p-theme">博览 · 梧桐 · 秦淮</span>
-              </div>
+            <div class="stops">
+                <div class="stop">
+                    <div class="time-margin">08:00</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">08:00</span>
+                        <div class="place">酒店</div>
+                        <div class="act">早餐<span class="budget">(免费)</span></div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">09:00</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">09:00</span>
+                        <div class="place">总统府周边</div>
+                        <div class="act">漫步民国建筑群<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：地铁3号线 · 交通耗时：20分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">11:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">11:30</span>
+                        <div class="place">龙吟九品</div>
+                        <div class="act">午餐：淮扬菜<span class="budget">(120元)</span></div>
+                        <div class="trans">交通方式/费用：步行 · 交通耗时：10分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">13:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">13:30</span>
+                        <div class="place">侵华日军南京大屠杀遇难同胞纪念馆</div>
+                        <div class="act">参观历史展览<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：地铁2号线 · 交通耗时：30分钟</div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">16:00</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">16:00</span>
+                        <div class="place">吾悦广场</div>
+                        <div class="act">休闲购物<span class="budget">(灵活)</span></div>
+                        <div class="trans">交通方式/费用：步行 · 交通耗时：8分钟</div>
+                    </div>
+                </div>
             </div>
-            <svg class="arch" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M8,42 L8,30 Q300,-18 592,30 L592,42" fill="none" stroke="#6B6157" stroke-width="2" opacity=".55"/>
-            </svg>
-            <p class="route-line">南京南站 <b>→</b> 南京博物院 <b>→</b> 梧桐大道 <b>→</b> 夫子庙 · 秦淮河</p>
-          </div>
 
-          <div class="road">
-            <div class="stop">
-              <div class="timecell"><span class="tp">12:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>南京南站</h4><span class="budget free">免费</span></div>
-                <p class="s-act">抵达南京</p>
-                <div class="s-meta"><span><b>交通：</b>地铁1号线</span><span><b>耗时：</b>10分钟</span></div>
-              </article>
+            <div class="interleaf">
+                <h3>特色伴手礼</h3>
+                <ul>
+                    <li>盐水鸭真空包装</li>
+                    <li>雨花石工艺品</li>
+                    <li>云锦饰品</li>
+                    <li>金陵金箔工艺品</li>
+                    <li>南京剪纸</li>
+                </ul>
             </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">13:00</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>喜马拉雅购物中心</h4><span class="budget">80元</span></div>
-                <p class="s-act">午餐：南京大牌档</p>
-                <div class="s-meta"><span><b>交通：</b>步行</span><span><b>耗时：</b>5分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">14:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>酒店</h4><span class="budget free">免费</span></div>
-                <p class="s-act">办理入住</p>
-                <div class="s-meta"><span><b>交通：</b>地铁</span><span><b>耗时：</b>20分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">15:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>南京博物院</h4><span class="budget free">免费</span></div>
-                <p class="s-act">参观历史馆、特展馆</p>
-                <div class="s-meta"><span><b>交通：</b>地铁2号线</span><span><b>耗时：</b>25分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">17:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>梧桐大道</h4><span class="budget free">免费</span></div>
-                <p class="s-act">欣赏红叶日落</p>
-                <div class="s-meta"><span><b>交通：</b>步行</span><span><b>耗时：</b>15分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">19:00</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>德基广场</h4><span class="budget free">灵活</span></div>
-                <p class="s-act">购物休闲</p>
-                <div class="s-meta"><span><b>交通：</b>地铁2号线</span><span><b>耗时：</b>15分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">20:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>夫子庙</h4><span class="budget">50元</span></div>
-                <p class="s-act">晚餐：鸭血粉丝汤+蟹黄汤包</p>
-                <div class="s-meta"><span><b>交通：</b>地铁3号线</span><span><b>耗时：</b>20分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">21:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>秦淮河</h4><span class="budget">80元</span></div>
-                <p class="s-act">夜游画舫</p>
-                <div class="s-meta"><span><b>交通：</b>步行</span><span><b>耗时：</b>5分钟</span></div>
-              </article>
-            </div>
-          </div>
 
-          <div class="day-tips">
-            <h5>DAY1 小贴士</h5>
-            <ul>
-              <li><b>南京博物院</b>建议提前预约，重点参观历史馆和特展馆</li>
-              <li><b>梧桐大道</b>的最佳拍摄时间是日落前1小时，光线最美</li>
-              <li><b>秦淮河夜游</b>建议选择东线，灯光效果更佳</li>
-              <li>夫子庙附近小吃众多，推荐尝试<b>鸭血粉丝汤</b>和<b>蟹黄汤包</b></li>
-            </ul>
-            <p class="guide"><b>南京博物院攻略：</b>建议重点参观历史馆和特展馆，民国馆适合拍照。免费但需提前预约，周一闭馆。</p>
-          </div>
-        </div>
+            <div class="stops">
+                <div class="stop">
+                    <div class="time-margin">18:30</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">18:30</span>
+                        <div class="place">晚餐</div>
+                        <div class="act">南京特色小吃<span class="budget">(50元)</span></div>
+                    </div>
+                </div>
+                <div class="stop">
+                    <div class="time-margin">20:00</div>
+                    <div class="node"></div>
+                    <div>
+                        <span class="time-inline">20:00</span>
+                        <div class="place">南京南站</div>
+                        <div class="act">返程<span class="budget">(免费)</span></div>
+                        <div class="trans">交通方式/费用：地铁 · 交通耗时：25分钟</div>
+                    </div>
+                </div>
+            </div>
 
-        <!-- ===== 第二道门 · DAY 2 ===== -->
-        <div class="day-section" id="day2-section">
-          <div class="gate">
-            <div class="crenel" aria-hidden="true"></div>
-            <div class="beam">
-              <div class="plaque">
-                <span class="p-day">DAY 2</span>
-                <span class="p-theme">民国 · 铭记 · 返程</span>
-              </div>
+            <div class="endnotes">
+                <h3>DAY2 小贴士</h3>
+                <ul>
+                    <li><strong>总统府</strong>周边民国建筑群适合拍照，建议穿复古风格服装</li>
+                    <li>参观<strong>侵华日军南京大屠杀遇难同胞纪念馆</strong>请保持肃穆，衣着得体</li>
+                    <li><strong>吾悦广场</strong>有众多餐饮选择，推荐尝试南京本地特色菜</li>
+                    <li>返程前可在南京南站购买<strong>盐水鸭</strong>作为伴手礼</li>
+                </ul>
+                <div class="endnote-note">
+                    <strong>纪念馆参观提醒：</strong> 请保持肃穆，衣着得体。馆内禁止拍照，建议预留2-3小时参观时间。
+                </div>
             </div>
-            <svg class="arch" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M8,42 L8,30 Q300,-18 592,30 L592,42" fill="none" stroke="#6B6157" stroke-width="2" opacity=".55"/>
-            </svg>
-            <p class="route-line">总统府周边 <b>→</b> 纪念馆 <b>→</b> 南京南站</p>
-          </div>
+        </section>
 
-          <div class="road">
-            <div class="stop">
-              <div class="timecell"><span class="tp">08:00</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>酒店</h4><span class="budget free">免费</span></div>
-                <p class="s-act">早餐</p>
-                <div class="s-meta"><span><b>交通：</b>—</span><span><b>耗时：</b>—</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">09:00</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>总统府周边</h4><span class="budget free">免费</span></div>
-                <p class="s-act">漫步民国建筑群</p>
-                <div class="s-meta"><span><b>交通：</b>地铁3号线</span><span><b>耗时：</b>20分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">11:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>龙吟九品</h4><span class="budget">120元</span></div>
-                <p class="s-act">午餐：淮扬菜</p>
-                <div class="s-meta"><span><b>交通：</b>步行</span><span><b>耗时：</b>10分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">13:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>侵华日军南京大屠杀遇难同胞纪念馆</h4><span class="budget free">免费</span></div>
-                <p class="s-act">参观历史展览</p>
-                <div class="s-meta"><span><b>交通：</b>地铁2号线</span><span><b>耗时：</b>30分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">16:00</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>吾悦广场</h4><span class="budget free">灵活</span></div>
-                <p class="s-act">休闲购物</p>
-                <div class="s-meta"><span><b>交通：</b>步行</span><span><b>耗时：</b>8分钟</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">18:30</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>晚餐</h4><span class="budget">50元</span></div>
-                <p class="s-act">南京特色小吃</p>
-                <div class="s-meta"><span><b>交通：</b>—</span><span><b>耗时：</b>—</span></div>
-              </article>
-            </div>
-            <div class="stop">
-              <div class="timecell"><span class="tp">20:00</span></div>
-              <article class="scard">
-                <div class="s-top"><h4>南京南站</h4><span class="budget free">免费</span></div>
-                <p class="s-act">返程</p>
-                <div class="s-meta"><span><b>交通：</b>地铁</span><span><b>耗时：</b>25分钟</span></div>
-              </article>
-            </div>
-          </div>
-
-          <div class="day-tips">
-            <h5>DAY2 小贴士</h5>
-            <ul>
-              <li><b>总统府</b>周边民国建筑群适合拍照，建议穿复古风格服装</li>
-              <li>参观<b>侵华日军南京大屠杀遇难同胞纪念馆</b>请保持肃穆，衣着得体</li>
-              <li><b>吾悦广场</b>有众多餐饮选择，推荐尝试南京本地特色菜</li>
-              <li>返程前可在南京南站购买<b>盐水鸭</b>作为伴手礼</li>
-            </ul>
-            <p class="guide"><b>纪念馆参观提醒：</b>请保持肃穆，衣着得体。馆内禁止拍照，建议预留2-3小时参观时间。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 肆 · 收尾小贴士 ================= -->
-      <section class="sec" aria-label="南京旅行小贴士">
-        <div class="sec-h">
-          <span class="no">肆</span>
-          <h2>南京旅行小贴士</h2>
-          <span class="en">TIPS</span>
-        </div>
-
-        <div class="closing">
-          <div class="close-card">
-            <h3>最佳旅行时间</h3>
-            <p><b>3月-5月</b>和<b>9月-11月</b>是南京最佳旅游季节，气候宜人，秋日梧桐尤其美丽。</p>
-          </div>
-          <div class="close-card">
-            <h3>交通建议</h3>
-            <p>南京地铁网络发达，主要景点均可通过地铁到达，建议购买地铁一日票(18元)。</p>
-          </div>
-          <div class="close-card">
-            <h3>美食地图</h3>
-            <p>除了夫子庙，科巷、明瓦廊也是当地美食聚集地，推荐尝试<b>牛肉锅贴</b>和<b>鸭油烧饼</b>。</p>
-          </div>
-          <div class="close-card">
+        <div class="interleaf">
             <h3>文化体验</h3>
-            <p>南京云锦博物馆可了解世界级非物质文化遗产，还可体验金箔制作工艺。</p>
-          </div>
+            <ul>
+                <li>夫子庙科举博物馆</li>
+                <li>老门东传统手工艺</li>
+                <li>南京云锦研究所</li>
+                <li>甘熙故居民俗体验</li>
+            </ul>
         </div>
-      </section>
 
+        <!-- ================= 归途注脚 ================= -->
+        <section class="homeward">
+            <h2>🏆 南京旅行小贴士</h2>
+            <div class="note-box">
+                <p><strong>最佳旅行时间：</strong> <span class="gold-highlight">3月-5月</span>和<span class="gold-highlight">9月-11月</span>是南京最佳旅游季节，气候宜人，秋日梧桐尤其美丽。</p>
+                <p><strong>交通建议：</strong> 南京地铁网络发达，主要景点均可通过地铁到达，建议购买地铁一日票(18元)。</p>
+                <p><strong>美食地图：</strong> 除了夫子庙，科巷、明瓦廊也是当地美食聚集地，推荐尝试牛肉锅贴和鸭油烧饼。</p>
+                <p><strong>文化体验：</strong> 南京云锦博物馆可了解世界级非物质文化遗产，还可体验金箔制作工艺。</p>
+            </div>
+        </section>
+
+        <!-- ================= 附录：行前笺 ================= -->
+        <div class="appendix-wrap">
+            <div class="appendix">
+                <div class="appendix-title">行前笺</div>
+                <div class="appendix-sub">附录 · 出行前查阅</div>
+
+                <h2>📋 准备事项</h2>
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>类别</th>
+                            <th>事项</th>
+                            <th>说明/注意事项</th>
+                        </tr>
+                        <tr>
+                            <td>背包</td>
+                            <td>双肩包</td>
+                            <td>轻便出行，装随身物品</td>
+                        </tr>
+                        <tr>
+                            <td>证件类</td>
+                            <td>身份证</td>
+                            <td>必备</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">电子类</td>
+                            <td>充电宝</td>
+                            <td>≤100Wh（民航规定）</td>
+                        </tr>
+                        <tr>
+                            <td>充电器</td>
+                            <td>带Type-C接口</td>
+                        </tr>
+                        <tr>
+                            <td>耳机</td>
+                            <td>地铁/高铁使用</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="4">日用类</td>
+                            <td>薄外套</td>
+                            <td>南京昼夜温差较大</td>
+                        </tr>
+                        <tr>
+                            <td>折叠伞</td>
+                            <td>防雨防晒</td>
+                        </tr>
+                        <tr>
+                            <td>舒适鞋</td>
+                            <td>日均步数1.5万+</td>
+                        </tr>
+                        <tr>
+                            <td>现金</td>
+                            <td>200-300元（小额支付）</td>
+                        </tr>
+                        <tr>
+                            <td>预约类</td>
+                            <td>景点预约</td>
+                            <td><a id="reservation-toggle" class="reservation-link">详情</a></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="preparation-note" class="note">
+                    <strong>注意：</strong> 南京博物院和侵华日军南京大屠杀遇难同胞纪念馆需提前预约，特别是周末和节假日
+                </div>
+
+                <div id="reservation-details" class="reservation-details">
+                    <h3 class="detail-title">景点预约详情</h3>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>景点名称</th>
+                                <th>门票价格</th>
+                                <th>预约要求</th>
+                                <th>预约路径</th>
+                                <th>闭馆/闭园时间</th>
+                            </tr>
+                            <tr>
+                                <td>南京博物院</td>
+                                <td>免费</td>
+                                <td>提前1-7天预约</td>
+                                <td>"南京博物院"公众号</td>
+                                <td>周一闭馆</td>
+                            </tr>
+                            <tr>
+                                <td>侵华日军南京大屠杀遇难同胞纪念馆</td>
+                                <td>免费</td>
+                                <td>提前1-7天预约</td>
+                                <td>官网或公众号</td>
+                                <td>周一闭馆</td>
+                            </tr>
+                            <tr>
+                                <td>总统府</td>
+                                <td>40元</td>
+                                <td>提前1-3天预约</td>
+                                <td>"南京总统府"公众号</td>
+                                <td>17:00停止入场</td>
+                            </tr>
+                            <tr>
+                                <td>秦淮河画舫</td>
+                                <td>80元</td>
+                                <td>当天预约</td>
+                                <td>现场或在线平台</td>
+                                <td>21:30末班船</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
-  </div>
 
-  <footer>
-    <div class="fin">
-      © 2023 南京旅游攻略 | 感受六朝古都的历史沉淀与现代活力<br>
-      温馨提示：本攻略基于实际行程整理 | 具体开放时间以景区公告为准<br>
-      <span class="song">历史与现代交融，金陵风华永存</span>
-    </div>
-  </footer>
+    <footer>
+        <p>© 2023 南京旅游攻略 | 感受六朝古都的历史沉淀与现代活力</p>
+        <p>温馨提示：本攻略基于实际行程整理 | 具体开放时间以景区公告为准</p>
+        <p>历史与现代交融，金陵风华永存</p>
+    </footer>
 </div>
 
-<button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">
-  <svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M12 19V5M5 11l7-7 7 7"/></svg>
-</button>
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // 预约详情切换（与注意条互斥显隐，同原页逻辑）
-    const toggleLink = document.getElementById('reservation-toggle');
-    const details = document.getElementById('reservation-details');
-    const note = document.getElementById('preparation-note');
+    document.addEventListener('DOMContentLoaded', function() {
+        // 预约详情切换
+        const toggleLink = document.getElementById('reservation-toggle');
+        const details = document.getElementById('reservation-details');
+        const note = document.getElementById('preparation-note');
 
-    if (toggleLink && details && note) {
-        toggleLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            details.style.display = details.style.display === 'block' ? 'none' : 'block';
-            note.style.display = details.style.display === 'block' ? 'none' : 'block';
-        });
-    }
-
-    // 回到顶部（滚动 >300px 出现，同原页阈值）
-    const backToTopBtn = document.getElementById('backToTop');
-    if (backToTopBtn) {
-        window.addEventListener('scroll', function() {
-            backToTopBtn.classList.toggle('visible', window.scrollY > 300);
-        });
-        backToTopBtn.addEventListener('click', function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    // 移动端日期导航（高亮 + 平滑滚动，两天始终可见，同原页行为）
-    const dayBtns = document.querySelectorAll('.day-btn');
-    if (dayBtns.length) {
-        dayBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                dayBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                const target = document.getElementById('day' + this.dataset.day + '-section');
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
+        if (toggleLink && details && note) {
+            toggleLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                details.style.display = details.style.display === 'block' ? 'none' : 'block';
+                note.style.display = details.style.display === 'block' ? 'none' : 'block';
             });
-        });
-    }
-});
+        }
+
+        // 回到顶部功能
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', function() {
+                backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+            });
+
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // 移动端日期导航
+        const dayBtns = document.querySelectorAll('.day-btn');
+        const daySections = document.querySelectorAll('.day-section');
+
+        if (dayBtns.length && daySections.length) {
+            dayBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 更新按钮状态
+                    dayBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // 显示对应日期内容
+                    const day = this.dataset.day;
+                    daySections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === `day${day}-section`) {
+                            section.classList.add('active');
+                        }
+                    });
+
+                    // 平滑滚动到对应区域
+                    document.getElementById(`day${day}-section`).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+    });
 </script>
 </body>
 </html>
