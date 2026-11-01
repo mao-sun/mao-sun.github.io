@@ -1,587 +1,420 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>中国香港3天2晚旅游攻略</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Noto Sans SC', sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国香港3天2晚旅游攻略</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --night-0:#0A1122;
+        --night-1:#0E1526;
+        --night-2:#1B2A4A;
+        --paper:#F5F2EA;
+        --ink:#2A2620;
+        --ink-soft:#6E675A;
+        --rose:#FF4D7E;
+        --rose-glow:rgba(255,77,126,.50);
+        --jade:#2EE6A8;
+        --jade-glow:rgba(46,230,168,.45);
+        --amber:#FFB52E;
+        --amber-glow:rgba(255,181,46,.50);
+        --blue:#3FA9FF;
+        --blue-glow:rgba(63,169,255,.50);
+        --red:#FF3B30;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        font-family:'Noto Sans SC',sans-serif;
+        background:var(--paper);
+        color:var(--ink);
+        line-height:1.6;
+    }
+    h1,h2,h3,.serif{font-family:'Noto Serif SC',serif;}
+
+    /* ============ 夜色 hero：垂直街市 ============ */
+    .hero{
+        position:relative;
+        background:
+            radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.75) 50%, transparent 51%),
+            radial-gradient(1.5px 1.5px at 32% 8%, rgba(255,255,255,.55) 50%, transparent 51%),
+            radial-gradient(2px 2px at 58% 14%, rgba(255,255,255,.65) 50%, transparent 51%),
+            radial-gradient(1.5px 1.5px at 76% 6%, rgba(255,255,255,.5) 50%, transparent 51%),
+            radial-gradient(1.5px 1.5px at 90% 22%, rgba(255,255,255,.6) 50%, transparent 51%),
+            linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 48%, var(--night-2) 100%);
+        overflow:hidden;
+        text-align:center;
+        padding:70px 16px 128px;
+    }
+    .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:118px;display:block;}
+    .back-home{
+        position:absolute;top:16px;left:16px;z-index:6;
+        color:#DFF2FF;text-decoration:none;font-size:.92rem;
+        background:rgba(11,19,34,.88);
+        border:1.5px solid var(--blue);border-radius:8px;
+        padding:7px 14px;
+        box-shadow:0 0 12px var(--blue-glow), inset 0 0 8px rgba(63,169,255,.25);
+        transition:all .3s;
+    }
+    .back-home:hover{transform:translateY(-2px);box-shadow:0 0 18px var(--blue-glow), inset 0 0 10px rgba(63,169,255,.35);}
+    .pearl{
+        position:absolute;top:16px;right:16px;z-index:6;
+        background:rgba(20,6,10,.88);
+        border:2px solid #FF5C5C;border-radius:8px;
+        color:#FFE1E1;font-family:'Noto Serif SC',serif;font-weight:700;
+        letter-spacing:.3em;padding:7px 12px 7px 15px;font-size:.95rem;
+        text-shadow:0 0 6px #FF5C5C, 0 0 16px rgba(255,60,60,.8);
+        box-shadow:0 0 14px rgba(255,60,60,.45), inset 0 0 10px rgba(255,60,60,.3);
+    }
+    /* 竖排霓虹招牌 */
+    .sign-v{
+        position:absolute;z-index:3;
+        writing-mode:vertical-rl;
+        font-family:'Noto Serif SC',serif;font-weight:700;
+        font-size:1.35rem;letter-spacing:.22em;
+        padding:16px 7px;border-radius:9px;
+        background:rgba(8,13,26,.82);
+        border:2.5px solid var(--c);
+        color:#FFFFFF;
+        text-shadow:0 0 5px var(--c), 0 0 14px var(--c), 0 0 26px var(--cg);
+        box-shadow:0 0 16px var(--cg), inset 0 0 12px var(--cg);
+    }
+    .sign-v::before{
+        content:"";position:absolute;top:-34px;left:50%;width:2px;height:34px;
+        background:repeating-linear-gradient(180deg,#7C8DB0 0 4px, transparent 4px 8px);
+        transform:translateX(-50%);
+    }
+    .sv-hk {left:3.5%; top:96px;  --c:var(--rose);  --cg:var(--rose-glow);}
+    .sv-tea{left:10.5%;top:196px; --c:var(--jade);  --cg:var(--jade-glow);}
+    .sv-ding{left:5.5%;top:330px; --c:var(--blue);  --cg:var(--blue-glow);}
+    .sv-vh {right:4%;  top:104px; --c:var(--amber); --cg:var(--amber-glow);}
+    .sv-wheel{right:11%;top:210px;--c:var(--rose);  --cg:var(--rose-glow);}
+    .sv-ferry{right:5.5%;top:338px;--c:var(--jade);  --cg:var(--jade-glow);}
+    .hero-inner{position:relative;z-index:4;max-width:860px;margin:0 auto;}
+    .hero-sign{
+        display:inline-block;
+        background:linear-gradient(180deg,#131F3D,#0B1322);
+        border:3px solid var(--rose);border-radius:16px;
+        padding:26px 40px 30px;
+        box-shadow:0 0 28px var(--rose-glow), inset 0 0 22px rgba(255,77,126,.22);
+    }
+    .hero-sign h1{
+        font-size:clamp(1.7rem,5.2vw,2.9rem);font-weight:900;letter-spacing:.04em;
+        color:#FFF1F5;
+        text-shadow:0 0 6px var(--rose), 0 0 18px var(--rose), 0 0 38px var(--rose-glow);
+        line-height:1.3;
+    }
+    .subtitle{
+        margin-top:22px;
+        color:#CFE0FF;font-size:clamp(.95rem,2.4vw,1.15rem);letter-spacing:.12em;
+        text-shadow:0 0 8px rgba(63,169,255,.75), 0 0 20px rgba(63,169,255,.4);
+    }
+    .intro-toggle{
+        display:inline-block;margin-top:24px;cursor:pointer;
+        background:rgba(8,20,16,.9);
+        border:2px solid var(--jade);border-radius:10px;
+        color:#D9FFF3;font-size:1rem;font-weight:700;letter-spacing:.15em;
+        padding:11px 30px;
+        text-shadow:0 0 7px var(--jade);
+        box-shadow:0 0 16px var(--jade-glow), inset 0 0 10px rgba(46,230,168,.22);
+        transition:all .3s;
+    }
+    .intro-toggle:hover{transform:translateY(-2px);box-shadow:0 0 24px var(--jade-glow), inset 0 0 14px rgba(46,230,168,.35);}
+
+    /* ============ 正文（纸色） ============ */
+    .wrap{max-width:1080px;margin:0 auto;padding:10px 16px 6px;}
+    .sec-sign{
+        display:flex;align-items:center;gap:12px;
+        background:linear-gradient(180deg,#131F3D,#0C1428);
+        border:2px solid var(--amber);border-radius:11px;
+        padding:12px 20px;margin:36px 0 18px;
+        box-shadow:0 0 16px var(--amber-glow), inset 0 0 12px rgba(255,181,46,.18);
+    }
+    .sec-sign:first-child{margin-top:22px;}
+    .sec-sign .sec-ico{font-size:1.35rem;}
+    .sec-sign h2{
+        color:#FFF6DE;font-size:clamp(1.25rem,3vw,1.55rem);font-weight:700;letter-spacing:.14em;
+        text-shadow:0 0 8px var(--amber), 0 0 20px var(--amber-glow);
+    }
+    .sec-sign.jade{border-color:var(--jade);box-shadow:0 0 16px var(--jade-glow), inset 0 0 12px rgba(46,230,168,.16);}
+    .sec-sign.jade h2{color:#E4FFF4;text-shadow:0 0 8px var(--jade), 0 0 20px var(--jade-glow);}
+
+    /* 准备事项：大型灯箱招牌 */
+    .lightbox{
+        background:linear-gradient(180deg,#FFFDF4,#FFF6DE);
+        border:4px solid #16233F;border-radius:14px;
+        box-shadow:0 0 0 2px var(--amber), 0 12px 30px rgba(14,21,38,.22), inset 0 0 44px rgba(255,181,46,.16);
+        padding:20px;overflow-x:auto;
+    }
+    table.prep{width:100%;min-width:640px;border-collapse:collapse;}
+    table.prep th{
+        background:#16233F;color:#FFE9B0;text-align:left;
+        font-family:'Noto Serif SC',serif;letter-spacing:.1em;
+        padding:11px 14px;font-size:1rem;
+    }
+    table.prep td{padding:11px 14px;border-bottom:1px solid #E7DFC6;font-size:.98rem;vertical-align:top;}
+    table.prep tr:last-child td{border-bottom:none;}
+    td.cat span{
+        display:inline-block;white-space:nowrap;
+        background:#0C1428;border:1.8px solid var(--c);border-radius:7px;
+        color:#FFFFFF;font-weight:700;font-size:.88rem;padding:2px 11px;
+        text-shadow:0 0 6px var(--c);
+        box-shadow:0 0 9px var(--cg), inset 0 0 7px var(--cg);
+    }
+
+    /* 重要提示：红色霓虹警示招牌 */
+    .warn{
+        margin-top:24px;
+        background:linear-gradient(180deg,#1D0D15,#120A18);
+        border:2.5px solid var(--red);border-radius:13px;
+        box-shadow:0 0 24px rgba(255,59,48,.38), inset 0 0 18px rgba(255,59,48,.16);
+        padding:20px;color:#F6E9E4;
+    }
+    .warn-lead{font-size:1.02rem;line-height:1.7;}
+    .warn-lead strong{
+        color:#FFE3DE;font-size:1.08rem;
+        text-shadow:0 0 7px var(--red), 0 0 18px rgba(255,59,48,.65);
+    }
+    .warn-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;}
+    .warn-box{
+        flex:1;min-width:270px;
+        border:1.5px solid rgba(255,100,88,.65);border-radius:10px;
+        background:rgba(255,59,48,.05);padding:15px 17px;
+    }
+    .warn-box h3{
+        color:#FF9A8A;font-size:1.05rem;margin-bottom:10px;padding-bottom:8px;
+        border-bottom:1.5px solid rgba(255,100,88,.45);
+        text-shadow:0 0 8px rgba(255,59,48,.6);letter-spacing:.04em;
+    }
+    .witem{position:relative;padding-left:19px;margin:7px 0;color:#F3E4DE;}
+    .witem::before{content:"•";position:absolute;left:2px;color:#FF6B5E;font-weight:bold;text-shadow:0 0 6px var(--red);}
+
+    /* ============ 四天 = 四块悬挂招牌选项卡 ============ */
+    .day-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 4px;}
+    .day-btn{
+        position:relative;margin-top:18px;cursor:pointer;
+        background:#131E38;border:2px solid #3A4A6B;border-radius:11px;
+        color:#8FA1C4;font-family:'Noto Sans SC',sans-serif;
+        font-weight:700;font-size:1rem;letter-spacing:.08em;
+        padding:15px 6px;transition:all .3s;
+    }
+    .day-btn::before,.day-btn::after{
+        content:"";position:absolute;top:-18px;width:2px;height:18px;
+        background:repeating-linear-gradient(180deg,#7C8DB0 0 4px, transparent 4px 8px);
+    }
+    .day-btn::before{left:24%;}
+    .day-btn::after{right:24%;}
+    .day-btn.active{
+        background:linear-gradient(180deg,#16264A,#0B1322);
+        border-color:var(--c);color:#FFFFFF;
+        text-shadow:0 0 7px var(--c), 0 0 16px var(--cg);
+        box-shadow:0 0 20px var(--cg), inset 0 0 13px var(--cg);
+    }
+
+    /* ============ 每天 = 一面招牌墙 ============ */
+    .day-section{display:none;}
+    .day-section.active{display:block;}
+    .day-head{
+        display:flex;align-items:center;gap:13px;
+        background:linear-gradient(180deg,#131F3D,#0B1322);
+        border:2.5px solid var(--c);border-radius:13px;
+        padding:15px 20px;margin:22px 0 4px;
+        box-shadow:0 0 18px var(--cg), inset 0 0 13px var(--cg);
+    }
+    .day-head .d-ico{font-size:1.6rem;}
+    .day-head .d-title{
+        font-family:'Noto Serif SC',serif;font-weight:700;
+        font-size:clamp(1.15rem,3.4vw,1.55rem);color:#FFFFFF;letter-spacing:.03em;
+        text-shadow:0 0 9px var(--c), 0 0 22px var(--cg);
+    }
+    .route-strip{padding:9px 6px 0;color:var(--ink-soft);font-size:.9rem;letter-spacing:.03em;}
+    .route-strip .r-lab{font-weight:700;color:#8A8171;margin-right:6px;}
+    .legend{padding:3px 6px 0;color:#A79C86;font-size:.76rem;letter-spacing:.14em;}
+    .wall{position:relative;margin:20px 0 4px;padding-left:30px;}
+    .wall::before{
+        content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;
+        background:repeating-linear-gradient(180deg,#B4A888 0 7px, transparent 7px 14px);
+    }
+    .stop{
+        position:relative;display:flex;
+        background:linear-gradient(180deg,#111D38,#0C1528);
+        border:2px solid var(--c);border-radius:12px;
+        margin-bottom:17px;overflow:visible;
+        box-shadow:0 5px 16px rgba(14,21,38,.20), inset 0 0 14px rgba(0,0,0,.35);
+    }
+    .stop::before{
+        content:"";position:absolute;left:-27px;top:22px;width:13px;height:13px;
+        border:3px solid var(--c);border-radius:50%;background:var(--paper);
+        box-shadow:0 0 8px var(--cg);z-index:2;
+    }
+    .stop-time{
+        flex:0 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;
+        min-width:96px;padding:12px 12px;
+        border-right:1.5px dashed var(--c);
+        color:#FFFFFF;font-weight:700;font-size:.93rem;line-height:1.45;
+        text-shadow:0 0 7px var(--c), 0 0 15px var(--cg);
+        background:rgba(255,255,255,.03);
+    }
+    .stop-body{flex:1;padding:13px 17px 14px;}
+    .stop-place{
+        font-size:1.14rem;font-weight:700;color:#FFFFFF;margin-bottom:4px;letter-spacing:.02em;
+        text-shadow:0 0 7px var(--cg);
+    }
+    .stop-act{color:#DCE4F5;line-height:1.7;}
+    .money{
+        display:inline-block;margin-top:5px;
+        border:1.6px solid var(--c);border-radius:7px;padding:1px 10px;
+        color:#FFFFFF;font-weight:700;font-size:.9rem;
+        text-shadow:0 0 6px var(--c);
+        box-shadow:inset 0 0 9px var(--cg), 0 0 8px var(--cg);
+        background:rgba(255,255,255,.03);
+    }
+    .snote{color:#FFE9B0;}
+    .tnote{
+        display:inline-block;margin-top:4px;
+        background:rgba(63,169,255,.14);border:1px solid rgba(63,169,255,.45);
+        color:#BFE0FF;border-radius:6px;padding:2px 9px;font-size:.9rem;font-weight:700;
+    }
+    .mrow{display:flex;gap:9px;margin-top:7px;color:#B9C6E2;font-size:.93rem;line-height:1.65;}
+    .mlab{
+        flex:0 0 auto;height:fit-content;margin-top:2px;
+        border:1px solid #3A4E7C;border-radius:5px;padding:0 8px;
+        color:#8FA5CC;font-size:.78rem;letter-spacing:.05em;white-space:nowrap;
+    }
+    .tip{
+        background:linear-gradient(180deg,#131F3D,#0C1428);
+        border:2px solid var(--amber);border-radius:11px;
+        padding:13px 18px;margin:2px 0 24px;color:#EDEFF7;line-height:1.75;
+        box-shadow:0 0 14px rgba(255,181,46,.28), inset 0 0 11px rgba(255,181,46,.14);
+    }
+    .tip strong{color:#FFE9B0;text-shadow:0 0 7px var(--amber-glow);}
+
+    /* ============ 页脚 ============ */
+    footer{margin-top:40px;text-align:center;padding:6px 16px 34px;color:var(--ink-soft);font-size:.95rem;}
+    footer p{margin:7px 0;}
+    .neonline{
+        display:block;max-width:660px;margin:12px auto;
+        background:linear-gradient(180deg,#131F3D,#0B1322);
+        border:1.6px solid rgba(255,181,46,.65);border-radius:11px;
+        padding:13px 10px;
+        font-family:'Noto Serif SC',serif;font-size:clamp(1.02rem,3vw,1.2rem);
+        letter-spacing:.32em;color:#FFD98A;
+        text-shadow:0 0 8px var(--amber), 0 0 22px var(--amber-glow);
+        box-shadow:0 0 16px rgba(255,181,46,.30), inset 0 0 12px rgba(255,181,46,.16);
+    }
+
+    /* ============ 介绍弹窗：夜里亮着的橱窗 ============ */
+    .modal{
+        display:none;position:fixed;inset:0;z-index:1000;
+        background:rgba(4,8,18,.8);
+        align-items:center;justify-content:center;padding:14px;overflow:auto;
+    }
+    .modal-content{
+        background:linear-gradient(180deg,#111D38,#0A1122);
+        border:2.5px solid var(--rose);border-radius:17px;
+        box-shadow:0 0 34px var(--rose-glow), inset 0 0 24px rgba(255,77,126,.10);
+        width:100%;max-width:720px;max-height:92vh;
+        display:flex;flex-direction:column;overflow:hidden;
+        animation:modalopen .4s;
+    }
+    @keyframes modalopen{from{opacity:0;transform:translateY(-40px);}to{opacity:1;transform:translateY(0);}}
+    .modal-header{
+        position:relative;text-align:center;padding:17px 20px 15px;
+        border-bottom:1.5px solid rgba(255,77,126,.5);
+    }
+    .modal-header h2{
+        color:#FFF1F5;font-size:clamp(1.25rem,3vw,1.7rem);letter-spacing:.08em;
+        text-shadow:0 0 8px var(--rose), 0 0 22px var(--rose-glow);
+    }
+    .close-btn{
+        position:absolute;top:12px;right:13px;width:35px;height:35px;
+        border:1.6px solid #FF8FA8;border-radius:9px;
+        color:#FFD9E2;font-size:1.35rem;line-height:1;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 0 10px rgba(255,77,126,.4), inset 0 0 8px rgba(255,77,126,.25);
+        transition:all .3s;
+    }
+    .close-btn:hover{transform:rotate(90deg);}
+    .modal-body{padding:20px;overflow-y:auto;color:#DCE4F5;line-height:1.85;}
+    .modal-body p{margin-bottom:14px;}
+    .modal-body img{
+        width:100%;border-radius:11px;margin:4px 0 16px;
+        border:2px solid rgba(63,169,255,.65);
+        box-shadow:0 0 18px rgba(63,169,255,.35);
+    }
+    .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0 6px;}
+    .fact{
+        border:1.8px solid var(--fc);border-radius:11px;text-align:center;
+        padding:13px 7px;background:rgba(255,255,255,.03);
+        box-shadow:inset 0 0 13px var(--fg), 0 0 10px var(--fg);
+    }
+    .fact .num{
+        font-family:'Noto Serif SC',serif;font-size:1.75rem;font-weight:900;color:#FFFFFF;line-height:1.2;
+        text-shadow:0 0 8px var(--fc), 0 0 20px var(--fg);
+    }
+    .fact .ft{font-weight:700;color:#FFFFFF;margin-top:3px;}
+    .fact .fs{font-size:.82rem;color:#A9B8D8;margin-top:2px;line-height:1.5;}
+    .show-card{
+        border:1.6px solid #3A4E7C;border-radius:13px;
+        padding:16px 19px;margin:15px 0;background:rgba(255,255,255,.03);
+        box-shadow:inset 0 0 14px rgba(0,0,0,.3);
+    }
+    .show-card h3{
+        color:#FFFFFF;font-size:1.18rem;margin-bottom:8px;letter-spacing:.06em;
+        text-shadow:0 0 8px var(--sc, var(--jade));
+    }
+    .show-card ul{padding-left:21px;}
+    .show-card li{margin:4px 0;}
+    .show-card p{margin-bottom:9px;}
+    .show-card p:last-child{margin-bottom:0;}
+
+    /* 回顶：一块亮着的小招牌 */
+    .back-to-top{
+        position:fixed;right:18px;bottom:18px;z-index:900;
+        width:47px;height:47px;border-radius:11px;cursor:pointer;
+        background:rgba(11,19,34,.92);border:2px solid var(--blue);
+        color:#DFF2FF;font-size:1.25rem;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 0 15px var(--blue-glow), inset 0 0 9px rgba(63,169,255,.25);
+        opacity:0;visibility:hidden;transform:translateY(16px);transition:all .3s;
+    }
+    .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+
+    /* ============ 移动端 ============ */
+    @media (max-width:820px){
+        .hero{padding:64px 10px 118px;}
+        .sign-v{font-size:1.02rem;padding:12px 5px;border-width:2px;}
+        .sv-hk{left:2%;top:104px;}
+        .sv-tea{left:auto;right:2.5%;top:300px;}
+        .sv-vh{right:2.5%;top:110px;}
+        .sv-ferry{right:auto;left:2.5%;top:308px;}
+        .sv-ding,.sv-wheel{display:none;}
+        .hero-sign{padding:20px 16px 24px;}
+        .pearl{font-size:.82rem;top:12px;right:10px;}
+        .back-home{top:12px;left:10px;font-size:.85rem;padding:6px 11px;}
+        .day-nav{grid-template-columns:repeat(2,1fr);}
+        .facts{grid-template-columns:repeat(2,1fr);}
+        .lightbox{padding:13px;}
+        .warn-box{min-width:100%;}
+    }
+    @media (max-width:560px){
+        .stop{flex-direction:column;}
+        .stop-time{
+            justify-content:flex-start;text-align:left;min-width:0;
+            border-right:none;border-bottom:1.5px dashed var(--c);
+            padding:8px 15px;
         }
-        
-        body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
-            color: #333;
-            padding: 15px;
-            line-height: 1.6;
-            position: relative;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            position: relative;
-        }
-        
-        .back-home {
-            position: fixed;
-            left: 15px;
-            top: 15px;
-            color: white;
-            text-decoration: none;
-            padding: 8px 15px;
-            background: rgba(0,0,0,0.3);
-            border-radius: 30px;
-            z-index: 11;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-        }
-        
-        .back-home:hover {
-            background: rgba(0,0,0,0.4);
-            transform: translateY(-2px);
-        }
-        
-        header {
-            background: linear-gradient(90deg, #e53935, #e35d5b);
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        header::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,20 C40,0 60,0 80,20 C100,40 100,60 80,80 C60,100 40,100 20,80 C0,60 0,40 20,20 Z" fill="rgba(255,255,255,0.1)"/></svg>');
-            background-size: 120px;
-            opacity: 0.3;
-        }
-        
-        h1 {
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            margin: 20px 0 10px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            position: relative;
-            z-index: 2;
-        }
-        
-        .subtitle {
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            opacity: 0.9;
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-            margin-bottom: 15px;
-        }
-        
-        .intro-toggle {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.5);
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-size: clamp(0.9rem, 1.5vw, 1rem);
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-block;
-            margin-top: 10px;
-            z-index: 10;
-            position: relative;
-        }
-        
-        .intro-toggle:hover {
-            background: rgba(255,255,255,0.3);
-            transform: translateY(-2px);
-        }
-        
-        h2 {
-            color: #e53935;
-            margin: 25px 0 15px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #ffcdd2;
-            position: relative;
-            font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-        }
-        
-        h2::after {
-            content: "";
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 80px;
-            height: 3px;
-            background: #e53935;
-        }
-        
-        .table-container {
-            overflow-x: auto;
-            margin: 20px 0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            border-radius: 8px;
-        }
-        
-        table {
-            width: 100%;
-            min-width: 700px;
-            border-collapse: collapse;
-        }
-        
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-            font-size: clamp(0.9rem, 1.5vw, 1rem);
-        }
-        
-        th {
-            background: #f1f1f1;
-            font-weight: bold;
-            color: #333;
-        }
-        
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        
-        tr:hover {
-            background-color: #fff3f3;
-        }
-        
-        .section {
-            padding: 20px;
-            position: relative;
-        }
-        
-        .note {
-            background: #fff8e1;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        
-        .highlight {
-            background: #ffebee;
-            padding: 3px 8px;
-            border-radius: 5px;
-            font-weight: bold;
-            color: #e53935;
-            display: inline-block;
-            margin: 2px 0;
-        }
-        
-        .transport-note {
-            background: #e3f2fd;
-            padding: 3px 8px;
-            border-radius: 5px;
-            display: inline-block;
-            margin: 2px 0;
-            font-size: 0.9rem;
-        }
-        
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #f1f1f1;
-            color: #666;
-            font-size: 0.95rem;
-            border-top: 1px solid #eee;
-        }
-        
-        .section-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .icon {
-            font-size: 1.8rem;
-            margin-right: 12px;
-            color: #e53935;
-        }
-        
-        .day-header {
-            background: linear-gradient(to right, #e53935, #e35d5b);
-            color: white;
-            padding: 12px 20px;
-            margin: 0 -20px 20px -20px;
-            border-radius: 0 0 8px 8px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .day-icon {
-            font-size: 1.5rem;
-            margin-right: 10px;
-        }
-        
-        .day-title {
-            font-size: clamp(1.3rem, 2.5vw, 1.6rem);
-            font-weight: bold;
-        }
-        
-        .budget {
-            display: inline-block;
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 3px 8px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-left: 8px;
-            font-weight: bold;
-        }
-        
-        .important-note {
-            background: #ffebee;
-            border-left: 4px solid #e53935;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .prohibited-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .prohibited-box {
-            flex: 1;
-            min-width: 280px;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            padding: 15px;
-            background: white;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-        }
-        
-        .prohibited-title {
-            font-weight: bold;
-            color: #e53935;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #ffcdd2;
-            font-size: 1.1rem;
-        }
-        
-        .prohibited-item {
-            margin-bottom: 6px;
-            padding-left: 20px;
-            position: relative;
-        }
-        
-        .prohibited-item::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #e53935;
-            font-weight: bold;
-        }
-        
-        /* 香港介绍模态框 */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            overflow: auto;
-        }
-        
-        .modal-content {
-            background: white;
-            width: 90%;
-            max-width: 700px;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            position: relative;
-            animation: modalopen 0.4s;
-        }
-        
-        @keyframes modalopen {
-            from {opacity: 0; transform: translateY(-50px);}
-            to {opacity: 1; transform: translateY(0);}
-        }
-        
-        .modal-header {
-            background: linear-gradient(90deg, #e53935, #e35d5b);
-            color: white;
-            padding: 15px 20px;
-            text-align: center;
-            position: relative;
-        }
-        
-        .modal-header h2 {
-            color: white;
-            border: none;
-            margin: 0;
-            padding: 0;
-            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-        }
-        
-        .modal-header h2::after {
-            display: none;
-        }
-        
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: white;
-            background: rgba(0,0,0,0.2);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-        }
-        
-        .close-btn:hover {
-            background: rgba(0,0,0,0.3);
-            transform: rotate(90deg);
-        }
-        
-        .modal-body {
-            padding: 20px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        
-        .modal-body p {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        .modal-body img {
-            width: 100%;
-            border-radius: 10px;
-            margin: 15px 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .facts-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 20px 0;
-        }
-        
-        .fact-box {
-            flex: 1;
-            min-width: 150px;
-            background: #f9f9f9;
-            border-radius: 10px;
-            padding: 12px;
-            text-align: center;
-            border: 1px solid #eee;
-        }
-        
-        .fact-number {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #e53935;
-            margin-bottom: 8px;
-        }
-        
-        .fact-title {
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 1rem;
-        }
-        
-        /* 返回顶部按钮 */
-        .back-to-top {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 45px;
-            height: 45px;
-            background: #e53935;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
-            transition: all 0.3s ease;
-            z-index: 999;
-            opacity: 0;
-            transform: translateY(20px);
-            visibility: hidden;
-        }
-        
-        .back-to-top.show {
-            opacity: 1;
-            transform: translateY(0);
-            visibility: visible;
-        }
-        
-        .back-to-top:hover {
-            background: #c62828;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(229, 57, 53, 0.6);
-        }
-        
-        .back-to-top i {
-            font-size: 1.3rem;
-        }
-        
-        /* 移动端优化 */
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            
-            header {
-                padding: 30px 15px;
-            }
-            
-            .back-home {
-                font-size: 0.85rem;
-                padding: 6px 12px;
-                left: 10px;
-                top: 10px;
-            }
-            
-            .section {
-                padding: 15px;
-            }
-            
-            .day-header {
-                padding: 10px 15px;
-                margin: 0 -15px 15px -15px;
-            }
-            
-            .prohibited-box {
-                min-width: 100%;
-            }
-            
-            .facts-container {
-                gap: 10px;
-            }
-            
-            .fact-box {
-                min-width: calc(50% - 10px);
-            }
-            
-            .modal-body {
-                padding: 15px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .fact-box {
-                min-width: 100%;
-            text-align: left;
-            display: flex;
-                flex-direction: column;
-            }
-            
-            .close-btn {
-                top: 10px;
-                right: 10px;
-                width: 30px;
-                height: 30px;
-                font-size: 1.5rem;
-            }
-        }
-        
-        /* 新增：移动端日期导航 */
-        .mobile-day-nav {
-            display: none;
-            justify-content: space-between;
-            margin: 15px 0;
-            padding: 0 10px;
-        }
-        
-        .day-btn {
-            flex: 1;
-            padding: 10px;
-            margin: 0 5px;
-            background: #f1f1f1;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-        
-        .day-btn.active {
-            background: #e53935;
-            color: white;
-        }
-        
-        .day-section {
-            display: block;
-        }
-        
-        /* 在窄屏时隐藏所有日程，只显示当前激活的日程 */
-        @media (max-width: 900px) {
-            .mobile-day-nav {
-                display: flex;
-            }
-            
-            .day-section {
-                display: none;
-            }
-            
-            .day-section.active {
-                display: block;
-            }
-            
-            .preparation-section {
-                display: block;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .day-btn {
-                font-size: 0.8rem;
-                padding: 8px 5px;
-            }
-            
-            .back-home span {
-                display: none;
-            }
-        }
-    </style>
+        .mrow{flex-direction:column;gap:3px;}
+        .mlab{margin-top:0;}
+        .wall{padding-left:24px;}
+        .stop::before{left:-21px;}
+        .modal-body{padding:15px;}
+    }
+</style>
 </head>
 <body>
-    <!-- 香港介绍模态框 -->
+
+    <!-- 香港介绍模态框：夜里亮着的橱窗 -->
     <div id="hkModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -590,576 +423,628 @@
             </div>
             <div class="modal-body">
                 <p>香港，全称中华人民共和国香港特别行政区，是全球第三大金融中心，与纽约、伦敦并称为"纽伦港"，有"东方之珠"的美誉。香港是一座高度繁荣的自由港和国际大都市，包括香港岛、九龙、新界和周围262个岛屿。</p>
-                
-                <div class="facts-container">
-                    <div class="fact-box">
-                        <div class="fact-number">7.5M</div>
-                        <div class="fact-title">人口</div>
-                        <div>全球人口密度最高地区之一</div>
+
+                <div class="facts">
+                    <div class="fact" style="--fc:var(--rose);--fg:var(--rose-glow);">
+                        <div class="num">7.5M</div>
+                        <div class="ft">人口</div>
+                        <div class="fs">全球人口密度最高地区之一</div>
                     </div>
-                    <div class="fact-box">
-                        <div class="fact-number">1104</div>
-                        <div class="fact-title">平方公里</div>
-                        <div>陆地面积</div>
+                    <div class="fact" style="--fc:var(--jade);--fg:var(--jade-glow);">
+                        <div class="num">1104</div>
+                        <div class="ft">平方公里</div>
+                        <div class="fs">陆地面积</div>
                     </div>
-                    <div class="fact-box">
-                        <div class="fact-number">1842</div>
-                        <div class="fact-title">开埠年份</div>
-                        <div>《南京条约》签订</div>
+                    <div class="fact" style="--fc:var(--amber);--fg:var(--amber-glow);">
+                        <div class="num">1842</div>
+                        <div class="ft">开埠年份</div>
+                        <div class="fs">《南京条约》签订</div>
                     </div>
-                    <div class="fact-box">
-                        <div class="fact-number">1997</div>
-                        <div class="fact-title">回归年份</div>
-                        <div>7月1日回归中国</div>
+                    <div class="fact" style="--fc:var(--blue);--fg:var(--blue-glow);">
+                        <div class="num">1997</div>
+                        <div class="ft">回归年份</div>
+                        <div class="fs">7月1日回归中国</div>
                     </div>
                 </div>
-                
-                <img src="https://s3.bmp.ovh/imgs/2025/07/10/ea1c086dbb0ca9b1.jpg" 
-                     alt="香港文化特色" 
-                     style="width:100%; border-radius:10px; margin:20px 0;">
 
-                <h3>文化与特色</h3>
-                <p>香港以其独特的文化和历史背景，融合了东西方文化，形成了独特的港式风情。这里既有现代化的摩天大楼，也有传统的庙宇和街市；既有米其林星级餐厅，也有地道的街头小吃。</p>
-                
-                <h3>著名景点</h3>
-                <p>香港拥有众多世界级景点：</p>
-                <ul style="padding-left: 20px; margin-bottom: 15px;">
-                    <li>维多利亚港 - 世界三大天然良港之一</li>
-                    <li>太平山顶 - 俯瞰香港全景的最佳地点</li>
-                    <li>香港迪士尼乐园 - 亚洲第二座迪士尼乐园</li>
-                    <li>海洋公园 - 集娱乐、教育和保育于一体的主题公园</li>
-                    <li>天坛大佛 - 世界最高的户外青铜坐佛</li>
-                    <li>庙街夜市 - 体验香港地道市井文化</li>
-                </ul>
-                
-                <h3>美食天堂</h3>
-                <p>香港被誉为"美食天堂"，拥有超过15,000家餐厅，从街头小吃到米其林星级餐厅应有尽有。必尝美食包括：</p>
-                <ul style="padding-left: 20px; margin-bottom: 15px;">
-                    <li>港式点心（虾饺、烧卖、叉烧包）</li>
-                    <li>港式奶茶和菠萝油</li>
-                    <li>云吞面</li>
-                    <li>煲仔饭</li>
-                    <li>鸡蛋仔</li>
-                    <li>避风塘炒蟹</li>
-                </ul>
-                
-                <h3>购物天堂</h3>
-                <p>香港是名副其实的购物天堂，从奢侈品到平价商品应有尽有：</p>
-                <ul style="padding-left: 20px;">
-                    <li>尖沙咀海港城 - 香港最大购物中心</li>
-                    <li>铜锣湾时代广场 - 潮流时尚聚集地</li>
-                    <li>旺角女人街 - 平价商品和纪念品</li>
-                    <li>中环置地广场 - 奢侈品购物中心</li>
-                    <li>东荟城名店仓 - 奥特莱斯折扣店</li>
-                </ul>
+                <img src="https://s3.bmp.ovh/imgs/2025/07/10/ea1c086dbb0ca9b1.jpg" alt="香港文化特色">
+
+                <div class="show-card" style="--sc:var(--jade);">
+                    <h3>文化与特色</h3>
+                    <p>香港以其独特的文化和历史背景，融合了东西方文化，形成了独特的港式风情。这里既有现代化的摩天大楼，也有传统的庙宇和街市；既有米其林星级餐厅，也有地道的街头小吃。</p>
+                </div>
+
+                <div class="show-card" style="--sc:var(--amber);">
+                    <h3>著名景点</h3>
+                    <p>香港拥有众多世界级景点：</p>
+                    <ul>
+                        <li>维多利亚港 - 世界三大天然良港之一</li>
+                        <li>太平山顶 - 俯瞰香港全景的最佳地点</li>
+                        <li>香港迪士尼乐园 - 亚洲第二座迪士尼乐园</li>
+                        <li>海洋公园 - 集娱乐、教育和保育于一体的主题公园</li>
+                        <li>天坛大佛 - 世界最高的户外青铜坐佛</li>
+                        <li>庙街夜市 - 体验香港地道市井文化</li>
+                    </ul>
+                </div>
+
+                <div class="show-card" style="--sc:var(--rose);">
+                    <h3>美食天堂</h3>
+                    <p>香港被誉为"美食天堂"，拥有超过15,000家餐厅，从街头小吃到米其林星级餐厅应有尽有。必尝美食包括：</p>
+                    <ul>
+                        <li>港式点心（虾饺、烧卖、叉烧包）</li>
+                        <li>港式奶茶和菠萝油</li>
+                        <li>云吞面</li>
+                        <li>煲仔饭</li>
+                        <li>鸡蛋仔</li>
+                        <li>避风塘炒蟹</li>
+                    </ul>
+                </div>
+
+                <div class="show-card" style="--sc:var(--blue);">
+                    <h3>购物天堂</h3>
+                    <p>香港是名副其实的购物天堂，从奢侈品到平价商品应有尽有：</p>
+                    <ul>
+                        <li>尖沙咀海港城 - 香港最大购物中心</li>
+                        <li>铜锣湾时代广场 - 潮流时尚聚集地</li>
+                        <li>旺角女人街 - 平价商品和纪念品</li>
+                        <li>中环置地广场 - 奢侈品购物中心</li>
+                        <li>东荟城名店仓 - 奥特莱斯折扣店</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- 返回顶部按钮 -->
-    <div class="back-to-top" id="backToTop">
-        <i class="fas fa-arrow-up"></i>
-    </div>
+    <div class="back-to-top" id="backToTop">↑</div>
 
-    <div class="container">
-        <header>
-            <a href="../index.html" class="back-home">
-                <i class="fas fa-home"></i> <span>返回首页</span>
-            </a>
-            <h1>中国香港3天2晚旅游攻略</h1>
+    <!-- 夜色 hero：垂直街市 -->
+    <header class="hero">
+        <a href="../index.html" class="back-home">← 返回首页</a>
+        <div class="pearl">東方之珠</div>
+
+        <div class="sign-v sv-hk">香港</div>
+        <div class="sign-v sv-tea">茶餐廳</div>
+        <div class="sign-v sv-ding">叮叮</div>
+        <div class="sign-v sv-vh">維港</div>
+        <div class="sign-v sv-wheel">摩天輪</div>
+        <div class="sign-v sv-ferry">天星小輪</div>
+
+        <div class="hero-inner">
+            <div class="hero-sign">
+                <h1>中国香港3天2晚旅游攻略</h1>
+            </div>
             <p class="subtitle">深度体验香港文化 | 经典景点全覆盖 | 美食购物全攻略</p>
             <div class="intro-toggle" id="introBtn">点击了解香港</div>
-        </header>
-        
-        <!-- 准备事项部分（始终显示） -->
-        <div class="section preparation-section">
-            <div class="section-header">
-                <div class="icon">📋</div>
-                <h2>准备事项</h2>
-            </div>
-            
-            <div class="table-container">
-                <table>
-                    <tr>
-                        <th>类别</th>
-                        <th>物品</th>
-                        <th>说明/注意事项</th>
-                    </tr>
-                    <tr>
-                        <td>背包</td>
-                        <td>双肩包、胸包</td>
-                        <td>轻便出行，防盗设计</td>
-                    </tr>
-                    <tr>
-                        <td>行李箱</td>
-                        <td>20寸登机箱</td>
-                        <td>符合航空尺寸要求</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="3">证件类</td>
-                        <td>港澳通行证</td>
-                        <td>有效签注（大陆出发必备）</td>
-                    </tr>
-                    <tr>
-                        <td>身份证</td>
-                        <td>大陆身份证明</td>
-                    </tr>
-                    <tr>
-                        <td>银行卡</td>
-                        <td>银联、VISA/万事达（需提前报备境外行程）</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="4">电子类</td>
-                        <td>充电宝</td>
-                        <td>≤100Wh（民航规定）</td>
-                    </tr>
-                    <tr>
-                        <td>转换插头</td>
-                        <td>英标三孔转换插头</td>
-                    </tr>
-                    <tr>
-                        <td>香港流量</td>
-                        <td>跨境流量包或香港电话卡</td>
-                    </tr>
-                    <tr>
-                        <td>充电器</td>
-                        <td>多设备充电线</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="4">日用类</td>
-                        <td>外套</td>
-                        <td>香港室内冷气较足</td>
-                    </tr>
-                    <tr>
-                        <td>雨伞</td>
-                        <td>折叠伞，香港多阵雨</td>
-                    </tr>
-                    <tr>
-                        <td>水杯</td>
-                        <td>便携水杯</td>
-                    </tr>
-                    <tr>
-                        <td>现金</td>
-                        <td>500-1000HKD（小额支付）</td>
-                    </tr>
-                </table>
-            </div>
-            
-            <div class="important-note">
-                <strong>重要提示：</strong> 香港和大陆出入境有严格规定，请务必遵守以下要求
-            </div>
-            
-            <div class="prohibited-container">
-                <div class="prohibited-box">
-                    <div class="prohibited-title">大陆→香港 禁止携带</div>
-                    <div class="prohibited-item">香烟（严格限制数量）</div>
-                    <div class="prohibited-item">处方药品（需医生证明）</div>
-                    <div class="prohibited-item">名贵药材（如人参、鹿茸等）</div>
-                    <div class="prohibited-item">生鲜食品及动植物制品</div>
+        </div>
+
+        <svg class="skyline" viewBox="0 0 1440 118" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <pattern id="win" width="26" height="22" patternUnits="userSpaceOnUse">
+                    <rect x="6" y="6" width="5" height="7" fill="#FFD98A" opacity="0.55"/>
+                    <rect x="17" y="13" width="5" height="7" fill="#BFE0FF" opacity="0.4"/>
+                </pattern>
+            </defs>
+            <rect x="0" y="52" width="150" height="66" fill="#060B18"/>
+            <rect x="0" y="52" width="150" height="66" fill="url(#win)"/>
+            <rect x="140" y="26" width="110" height="92" fill="#060B18"/>
+            <rect x="140" y="26" width="110" height="92" fill="url(#win)"/>
+            <rect x="245" y="66" width="130" height="52" fill="#060B18"/>
+            <rect x="245" y="66" width="130" height="52" fill="url(#win)"/>
+            <rect x="368" y="38" width="96" height="80" fill="#060B18"/>
+            <rect x="368" y="38" width="96" height="80" fill="url(#win)"/>
+            <rect x="458" y="74" width="150" height="44" fill="#060B18"/>
+            <rect x="458" y="74" width="150" height="44" fill="url(#win)"/>
+            <rect x="600" y="18" width="104" height="100" fill="#060B18"/>
+            <rect x="600" y="18" width="104" height="100" fill="url(#win)"/>
+            <rect x="698" y="58" width="128" height="60" fill="#060B18"/>
+            <rect x="698" y="58" width="128" height="60" fill="url(#win)"/>
+            <rect x="820" y="32" width="98" height="86" fill="#060B18"/>
+            <rect x="820" y="32" width="98" height="86" fill="url(#win)"/>
+            <rect x="912" y="70" width="142" height="48" fill="#060B18"/>
+            <rect x="912" y="70" width="142" height="48" fill="url(#win)"/>
+            <rect x="1048" y="22" width="108" height="96" fill="#060B18"/>
+            <rect x="1048" y="22" width="108" height="96" fill="url(#win)"/>
+            <rect x="1150" y="62" width="126" height="56" fill="#060B18"/>
+            <rect x="1150" y="62" width="126" height="56" fill="url(#win)"/>
+            <rect x="1270" y="42" width="100" height="76" fill="#060B18"/>
+            <rect x="1270" y="42" width="100" height="76" fill="url(#win)"/>
+            <rect x="1364" y="68" width="76" height="50" fill="#060B18"/>
+            <rect x="1364" y="68" width="76" height="50" fill="url(#win)"/>
+            <rect x="0" y="114" width="1440" height="4" fill="#04060F"/>
+        </svg>
+    </header>
+
+    <div class="wrap">
+        <!-- 准备事项：大型灯箱招牌 -->
+        <div class="sec-sign">
+            <span class="sec-ico">📋</span>
+            <h2>准备事项</h2>
+        </div>
+
+        <div class="lightbox">
+            <table class="prep">
+                <tr>
+                    <th>类别</th>
+                    <th>物品</th>
+                    <th>说明/注意事项</th>
+                </tr>
+                <tr>
+                    <td class="cat" style="--c:var(--rose);--cg:var(--rose-glow);"><span>背包</span></td>
+                    <td>双肩包、胸包</td>
+                    <td>轻便出行，防盗设计</td>
+                </tr>
+                <tr>
+                    <td class="cat" style="--c:var(--blue);--cg:var(--blue-glow);"><span>行李箱</span></td>
+                    <td>20寸登机箱</td>
+                    <td>符合航空尺寸要求</td>
+                </tr>
+                <tr>
+                    <td class="cat" rowspan="3" style="--c:var(--jade);--cg:var(--jade-glow);"><span>证件类</span></td>
+                    <td>港澳通行证</td>
+                    <td>有效签注（大陆出发必备）</td>
+                </tr>
+                <tr>
+                    <td>身份证</td>
+                    <td>大陆身份证明</td>
+                </tr>
+                <tr>
+                    <td>银行卡</td>
+                    <td>银联、VISA/万事达（需提前报备境外行程）</td>
+                </tr>
+                <tr>
+                    <td class="cat" rowspan="4" style="--c:var(--amber);--cg:var(--amber-glow);"><span>电子类</span></td>
+                    <td>充电宝</td>
+                    <td>≤100Wh（民航规定）</td>
+                </tr>
+                <tr>
+                    <td>转换插头</td>
+                    <td>英标三孔转换插头</td>
+                </tr>
+                <tr>
+                    <td>香港流量</td>
+                    <td>跨境流量包或香港电话卡</td>
+                </tr>
+                <tr>
+                    <td>充电器</td>
+                    <td>多设备充电线</td>
+                </tr>
+                <tr>
+                    <td class="cat" rowspan="4" style="--c:var(--rose);--cg:var(--rose-glow);"><span>日用类</span></td>
+                    <td>外套</td>
+                    <td>香港室内冷气较足</td>
+                </tr>
+                <tr>
+                    <td>雨伞</td>
+                    <td>折叠伞，香港多阵雨</td>
+                </tr>
+                <tr>
+                    <td>水杯</td>
+                    <td>便携水杯</td>
+                </tr>
+                <tr>
+                    <td>现金</td>
+                    <td>500-1000HKD（小额支付）</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 重要提示：红色霓虹警示招牌 -->
+        <div class="warn">
+            <p class="warn-lead"><strong>重要提示：</strong> 香港和大陆出入境有严格规定，请务必遵守以下要求</p>
+            <div class="warn-grid">
+                <div class="warn-box">
+                    <h3>大陆→香港 禁止携带</h3>
+                    <div class="witem">香烟（严格限制数量）</div>
+                    <div class="witem">处方药品（需医生证明）</div>
+                    <div class="witem">名贵药材（如人参、鹿茸等）</div>
+                    <div class="witem">生鲜食品及动植物制品</div>
                 </div>
-                
-                <div class="prohibited-box">
-                    <div class="prohibited-title">香港→大陆 禁止携带</div>
-                    <div class="prohibited-item">未申报的奢侈品（超过5000元需申报）</div>
-                    <div class="prohibited-item">生鲜水果及动物制品</div>
-                    <div class="prohibited-item">超过规定数量的烟酒</div>
-                    <div class="prohibited-item">超过限额的现金（超过2万需申报）</div>
+                <div class="warn-box">
+                    <h3>香港→大陆 禁止携带</h3>
+                    <div class="witem">未申报的奢侈品（超过5000元需申报）</div>
+                    <div class="witem">生鲜水果及动物制品</div>
+                    <div class="witem">超过规定数量的烟酒</div>
+                    <div class="witem">超过限额的现金（超过2万需申报）</div>
                 </div>
             </div>
         </div>
-        
-        <!-- 移动端日期导航 -->
-        <div class="mobile-day-nav">
-            <button class="day-btn active" data-day="1">出发行程</button>
-            <button class="day-btn" data-day="2">香港初体验</button>
-            <button class="day-btn" data-day="3">都市探索</button>
-            <button class="day-btn" data-day="4">离岛之旅</button>
+
+        <!-- 行程：四块悬挂招牌选项卡 -->
+        <div class="sec-sign jade">
+            <h2>行程</h2>
         </div>
-        
+
+        <div class="day-nav">
+            <button class="day-btn active" data-day="1" style="--c:var(--rose);--cg:var(--rose-glow);">出发行程</button>
+            <button class="day-btn" data-day="2" style="--c:var(--jade);--cg:var(--jade-glow);">香港初体验</button>
+            <button class="day-btn" data-day="3" style="--c:var(--amber);--cg:var(--amber-glow);">都市探索</button>
+            <button class="day-btn" data-day="4" style="--c:var(--blue);--cg:var(--blue-glow);">离岛之旅</button>
+        </div>
+
         <!-- 出发行程 -->
-        <div class="section day-section active" id="day1-section">
-            <div class="day-header">
-                <div class="day-icon">🚂</div>
-                <div class="day-title">出发行程 (10月12日 DAY-1)</div>
+        <div class="day-section active" id="day1-section">
+            <div class="day-head" style="--c:var(--rose);--cg:var(--rose-glow);">
+                <span class="d-ico">🚂</span>
+                <span class="d-title">出发行程 (10月12日 DAY-1)</span>
             </div>
-            
-            <div class="table-container">
-                <table>
-                    <tr>
-                        <th>时间</th>
-                        <th>地点</th>
-                        <th>活动内容/预算</th>
-                        <th>交通方式/费用</th>
-                        <th>交通耗时</th>
-                    </tr>
-                    <tr>
-                        <td>15:25</td>
-                        <td>义乌站</td>
-                        <td>出发</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>15:25-15:41</td>
-                        <td>义乌→金华</td>
-                        <td>高铁行程</td>
-                        <td>G2141次高铁</td>
-                        <td>16分钟</td>
-                    </tr>
-                    <tr>
-                        <td>16:30</td>
-                        <td>金华站</td>
-                        <td>中转</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>17:02-次日7:27</td>
-                        <td>金华→深圳东站</td>
-                        <td>夜班火车</td>
-                        <td>T101次列车</td>
-                        <td>14小时25分钟</td>
-                    </tr>
-                </table>
+            <p class="route-strip"><span class="r-lab">路线</span>义乌站 → 金华站 → 深圳东站</p>
+            <p class="legend">时间 · 地点 · 活动内容/预算 · 交通方式/费用 · 交通耗时</p>
+            <div class="wall">
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">15:25</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">义乌站</h3>
+                        <p class="stop-act">出发</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">15:25-15:41</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">义乌→金华</h3>
+                        <p class="stop-act">高铁行程</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>G2141次高铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>16分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">16:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">金华站</h3>
+                        <p class="stop-act">中转</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">17:02-次日7:27</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">金华→深圳东站</h3>
+                        <p class="stop-act">夜班火车</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>T101次列车</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>14小时25分钟</span></div>
+                    </div>
+                </article>
             </div>
         </div>
-        
+
         <!-- DAY1 香港初体验 -->
-        <div class="section day-section" id="day2-section">
-            <div class="day-header" style="margin-top: 30px;">
-                <div class="day-icon">🌉</div>
-                <div class="day-title">DAY1 香港初体验 (10月13日 周日)</div>
+        <div class="day-section" id="day2-section">
+            <div class="day-head" style="--c:var(--jade);--cg:var(--jade-glow);">
+                <span class="d-ico">🌉</span>
+                <span class="d-title">DAY1 香港初体验 (10月13日 周日)</span>
             </div>
-            
-            <div class="table-container">
-                <table>
-                    <tr>
-                        <th>时间</th>
-                        <th>地点</th>
-                        <th>活动内容/预算</th>
-                        <th>交通方式/费用</th>
-                        <th>交通耗时</th>
-                    </tr>
-                    <tr>
-                        <td>07:30</td>
-                        <td>深圳东站</td>
-                        <td>抵达深圳</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>07:30-08:00</td>
-                        <td>深圳东站→罗湖口岸</td>
-                        <td>前往通关口岸<br><strong class="transport-note">建议：选择滴滴（地铁首班8点）</strong></td>
-                        <td>
-                            二选一<br>
-                            1. 地铁（首班8点）<br>
-                            2. 滴滴
-                        </td>
-                        <td>
-                            1. 40分钟（8点发车）<br>
-                            2. 20分钟
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>08:00</td>
-                        <td>罗湖口岸</td>
-                        <td>通关（预估30分钟）<br><strong>通关小票需保留</strong></td>
-                        <td>-</td>
-                        <td>30分钟</td>
-                    </tr>
-                    <tr>
-                        <td>08:30</td>
-                        <td>罗湖站</td>
-                        <td>乘港铁前往酒店</td>
-                        <td>港铁</td>
-                        <td>约60分钟</td>
-                    </tr>
-                    <tr>
-                        <td>09:30</td>
-                        <td>酒店</td>
-                        <td>入住/寄存行李</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>10:00</td>
-                        <td>酒店</td>
-                        <td>休整</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>10:30</td>
-                        <td>旺角红茶冰室</td>
-                        <td>午餐<br><span class="highlight">预算200HKD</span></td>
-                        <td>地铁</td>
-                        <td>25分钟</td>
-                    </tr>
-                    <tr>
-                        <td>11:30</td>
-                        <td>旺角区域</td>
-                        <td>游览：通菜街、金鱼街、女人街、信和中心</td>
-                        <td>步行</td>
-                        <td>2小时</td>
-                    </tr>
-                    <tr>
-                        <td>13:30</td>
-                        <td>油麻地</td>
-                        <td>油麻地果栏、油麻地警署</td>
-                        <td>地铁</td>
-                        <td>15分钟</td>
-                    </tr>
-                    <tr>
-                        <td>14:40</td>
-                        <td>黄大仙祠</td>
-                        <td>游览<br><span class="highlight">免费</span></td>
-                        <td>地铁</td>
-                        <td>20分钟</td>
-                    </tr>
-                    <tr>
-                        <td>16:00</td>
-                        <td>尖沙咀</td>
-                        <td>
-                            彩星中心、K11 Art Mall、K11 MUSEA、星光大道<br>
-                            <strong>推荐：珍妮小熊曲奇饼</strong><br>
-                            <span class="highlight">预算600HKD</span>
-                        </td>
-                        <td>地铁</td>
-                        <td>20分钟</td>
-                    </tr>
-                    <tr>
-                        <td>18:30</td>
-                        <td>维多利亚港</td>
-                        <td>漫步天星码头，乘坐天星小轮<br><span class="highlight">10HKD</span></td>
-                        <td>步行</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>19:00</td>
-                        <td>中环</td>
-                        <td>中环摩天轮、中环街市（SOWLOOD）<br><span class="highlight">预算200HKD</span></td>
-                        <td>天星小轮</td>
-                        <td>10分钟</td>
-                    </tr>
-                    <tr>
-                        <td>21:00</td>
-                        <td>酒店</td>
-                        <td>返回休息</td>
-                        <td>地铁</td>
-                        <td>25分钟</td>
-                    </tr>
-                </table>
+            <p class="route-strip"><span class="r-lab">路线</span>深圳东站 → 罗湖口岸 → 罗湖站 → 酒店 → 旺角红茶冰室 → 旺角区域 → 油麻地 → 黄大仙祠 → 尖沙咀 → 维多利亚港 → 中环 → 酒店</p>
+            <p class="legend">时间 · 地点 · 活动内容/预算 · 交通方式/费用 · 交通耗时</p>
+            <div class="wall">
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">07:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">深圳东站</h3>
+                        <p class="stop-act">抵达深圳</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">07:30-08:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">深圳东站→罗湖口岸</h3>
+                        <p class="stop-act">前往通关口岸<br><strong class="tnote">建议：选择滴滴（地铁首班8点）</strong></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>二选一<br>1. 地铁（首班8点）<br>2. 滴滴</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>1. 40分钟（8点发车）<br>2. 20分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">08:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">罗湖口岸</h3>
+                        <p class="stop-act">通关（预估30分钟）<br><strong class="snote">通关小票需保留</strong></p>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>30分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">08:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">罗湖站</h3>
+                        <p class="stop-act">乘港铁前往酒店</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>港铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>约60分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">09:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店</h3>
+                        <p class="stop-act">入住/寄存行李</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">10:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店</h3>
+                        <p class="stop-act">休整</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">10:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">旺角红茶冰室</h3>
+                        <p class="stop-act">午餐<br><span class="money">预算200HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>25分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">11:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">旺角区域</h3>
+                        <p class="stop-act">游览：通菜街、金鱼街、女人街、信和中心</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>2小时</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">13:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">油麻地</h3>
+                        <p class="stop-act">油麻地果栏、油麻地警署</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>15分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">14:40</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">黄大仙祠</h3>
+                        <p class="stop-act">游览<br><span class="money">免费</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>20分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">16:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">尖沙咀</h3>
+                        <p class="stop-act">彩星中心、K11 Art Mall、K11 MUSEA、星光大道<br><strong class="snote">推荐：珍妮小熊曲奇饼</strong><br><span class="money">预算600HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>20分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">18:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">维多利亚港</h3>
+                        <p class="stop-act">漫步天星码头，乘坐天星小轮<br><span class="money">10HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">19:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">中环</h3>
+                        <p class="stop-act">中环摩天轮、中环街市（SOWLOOD）<br><span class="money">预算200HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>天星小轮</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>10分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">21:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店</h3>
+                        <p class="stop-act">返回休息</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>25分钟</span></div>
+                    </div>
+                </article>
             </div>
-            
-            <div class="note">
+            <div class="tip">
                 <strong>美食推荐：</strong> 旺角红茶冰室的港式奶茶和菠萝油必尝，尖沙咀的珍妮小熊曲奇是著名伴手礼
             </div>
         </div>
-        
+
         <!-- DAY2 都市探索 -->
-        <div class="section day-section" id="day3-section">
-            <div class="day-header">
-                <div class="day-icon">🏙️</div>
-                <div class="day-title">DAY2 都市探索 (10月14日 周一)</div>
+        <div class="day-section" id="day3-section">
+            <div class="day-head" style="--c:var(--amber);--cg:var(--amber-glow);">
+                <span class="d-ico">🏙️</span>
+                <span class="d-title">DAY2 都市探索 (10月14日 周一)</span>
             </div>
-            
-            <div class="table-container">
-                <table>
-                    <tr>
-                        <th>时间</th>
-                        <th>地点</th>
-                        <th>活动内容/预算</th>
-                        <th>交通方式/费用</th>
-                        <th>交通耗时</th>
-                    </tr>
-                    <tr>
-                        <td>10:00</td>
-                        <td>酒店</td>
-                        <td>起床+早餐</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>10:20</td>
-                        <td>维多利亚铜像</td>
-                        <td>参观拍照</td>
-                        <td>地铁+步行</td>
-                        <td>20分钟</td>
-                    </tr>
-                    <tr>
-                        <td>10:40</td>
-                        <td>铜锣湾</td>
-                        <td>
-                            崇光广场、皇家堡<br>
-                            <strong>推荐：Fujifilm Studio, Habibi Arabian Perfumes</strong>
-                        </td>
-                        <td>步行</td>
-                        <td>5分钟</td>
-                    </tr>
-                    <tr>
-                        <td>12:30</td>
-                        <td>荣记粉面/钟厨</td>
-                        <td>午餐<br><span class="highlight">100HKD</span></td>
-                        <td>步行</td>
-                        <td>15分钟</td>
-                    </tr>
-                    <tr>
-                        <td>13:30</td>
-                        <td>金紫荆广场</td>
-                        <td>香港回归纪念地标</td>
-                        <td>步行</td>
-                        <td>5分钟</td>
-                    </tr>
-                    <tr>
-                        <td>14:30</td>
-                        <td>海港城</td>
-                        <td>购物天堂，品牌集中地</td>
-                        <td>地铁</td>
-                        <td>30分钟</td>
-                    </tr>
-                    <tr>
-                        <td>15:00</td>
-                        <td>故宫博物馆</td>
-                        <td>西九龙文化区，了解香港历史<br><span class="highlight">50HKD</span></td>
-                        <td>公交</td>
-                        <td>30分钟</td>
-                    </tr>
-                    <tr>
-                        <td>17:00</td>
-                        <td>太平山顶</td>
-                        <td>
-                            缆车登山，俯瞰香港全景<br>
-                            <strong>最佳观景时间：黄昏</strong><br>
-                            <span class="highlight">缆车88HKD</span>
-                        </td>
-                        <td>地铁+步行+缆车</td>
-                        <td>60分钟</td>
-                    </tr>
-                    <tr>
-                        <td>19:30</td>
-                        <td>山顶餐厅</td>
-                        <td>晚餐欣赏夜景<br><span class="highlight">预算300HKD</span></td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>21:00</td>
-                        <td>酒店</td>
-                        <td>返回休息</td>
-                        <td>地铁</td>
-                        <td>25分钟</td>
-                    </tr>
-                </table>
+            <p class="route-strip"><span class="r-lab">路线</span>酒店 → 维多利亚铜像 → 铜锣湾 → 荣记粉面/钟厨 → 金紫荆广场 → 海港城 → 故宫博物馆 → 太平山顶 → 山顶餐厅 → 酒店</p>
+            <p class="legend">时间 · 地点 · 活动内容/预算 · 交通方式/费用 · 交通耗时</p>
+            <div class="wall">
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">10:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店</h3>
+                        <p class="stop-act">起床+早餐</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">10:20</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">维多利亚铜像</h3>
+                        <p class="stop-act">参观拍照</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁+步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>20分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">10:40</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">铜锣湾</h3>
+                        <p class="stop-act">崇光广场、皇家堡<br><strong class="snote">推荐：Fujifilm Studio, Habibi Arabian Perfumes</strong></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>5分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">12:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">荣记粉面/钟厨</h3>
+                        <p class="stop-act">午餐<br><span class="money">100HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>15分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">13:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">金紫荆广场</h3>
+                        <p class="stop-act">香港回归纪念地标</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>5分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">14:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">海港城</h3>
+                        <p class="stop-act">购物天堂，品牌集中地</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>30分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">15:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">故宫博物馆</h3>
+                        <p class="stop-act">西九龙文化区，了解香港历史<br><span class="money">50HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>公交</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>30分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">17:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">太平山顶</h3>
+                        <p class="stop-act">缆车登山，俯瞰香港全景<br><strong class="snote">最佳观景时间：黄昏</strong><br><span class="money">缆车88HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁+步行+缆车</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>60分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">19:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">山顶餐厅</h3>
+                        <p class="stop-act">晚餐欣赏夜景<br><span class="money">预算300HKD</span></p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">21:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店</h3>
+                        <p class="stop-act">返回休息</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>25分钟</span></div>
+                    </div>
+                </article>
             </div>
-            
-            <div class="note">
+            <div class="tip">
                 <strong>山顶缆车提示：</strong> 建议提前在官网预订缆车票避免排队，黄昏时段可同时欣赏日景和夜景
             </div>
         </div>
-        
+
         <!-- DAY3 离岛之旅 -->
-        <div class="section day-section" id="day4-section">
-            <div class="day-header">
-                <div class="day-icon">🚠</div>
-                <div class="day-title">DAY3 离岛之旅 (10月15日 周二)</div>
+        <div class="day-section" id="day4-section">
+            <div class="day-head" style="--c:var(--blue);--cg:var(--blue-glow);">
+                <span class="d-ico">🚠</span>
+                <span class="d-title">DAY3 离岛之旅 (10月15日 周二)</span>
             </div>
-            
-            <div class="table-container">
-                <table>
-                    <tr>
-                        <th>时间</th>
-                        <th>地点</th>
-                        <th>活动内容/预算</th>
-                        <th>交通方式/费用</th>
-                        <th>交通耗时</th>
-                    </tr>
-                    <tr>
-                        <td>10:00</td>
-                        <td>酒店</td>
-                        <td>起床+早餐+退房</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>10:00-11:00</td>
-                        <td>酒店→昂坪360缆车站</td>
-                        <td>前往缆车站<br><span class="transport-note">地铁东涌线至东涌站</span></td>
-                        <td>地铁</td>
-                        <td>60分钟</td>
-                    </tr>
-                    <tr>
-                        <td>11:00</td>
-                        <td>昂坪360缆车站</td>
-                        <td>乘坐水晶缆车<br><span class="highlight">单程160HKD</span></td>
-                        <td>缆车</td>
-                        <td>10分钟</td>
-                    </tr>
-                    <tr>
-                        <td>11:10</td>
-                        <td>昂坪市集</td>
-                        <td>游览+午餐<br><span class="highlight">预算150HKD</span></td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>12:30</td>
-                        <td>天坛大佛</td>
-                        <td>参观世界最高户外青铜坐佛<br><span class="highlight">免费</span></td>
-                        <td>步行</td>
-                        <td>15分钟</td>
-                    </tr>
-                    <tr>
-                        <td>13:30</td>
-                        <td>宝莲禅寺</td>
-                        <td>香港重要佛教圣地</td>
-                        <td>步行</td>
-                        <td>5分钟</td>
-                    </tr>
-                    <tr>
-                        <td>14:30</td>
-                        <td>东荟城</td>
-                        <td>奥特莱斯购物<br><span class="highlight">预算1500HKD</span></td>
-                        <td>公交（S1线）</td>
-                        <td>10分钟</td>
-                    </tr>
-                    <tr>
-                        <td>17:30</td>
-                        <td>香港国际机场</td>
-                        <td>办理登机手续</td>
-                        <td>公交（S1线）</td>
-                        <td>10分钟</td>
-                    </tr>
-                    <tr>
-                        <td>18:30</td>
-                        <td>机场免税店</td>
-                        <td>购物、晚餐<br><span class="highlight">预算500HKD</span></td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                </table>
+            <p class="route-strip"><span class="r-lab">路线</span>酒店 → 昂坪360缆车站 → 昂坪市集 → 天坛大佛 → 宝莲禅寺 → 东荟城 → 香港国际机场 → 机场免税店</p>
+            <p class="legend">时间 · 地点 · 活动内容/预算 · 交通方式/费用 · 交通耗时</p>
+            <div class="wall">
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">10:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店</h3>
+                        <p class="stop-act">起床+早餐+退房</p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">10:00-11:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">酒店→昂坪360缆车站</h3>
+                        <p class="stop-act">前往缆车站<br><strong class="tnote">地铁东涌线至东涌站</strong></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>地铁</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>60分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">11:00</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">昂坪360缆车站</h3>
+                        <p class="stop-act">乘坐水晶缆车<br><span class="money">单程160HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>缆车</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>10分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">11:10</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">昂坪市集</h3>
+                        <p class="stop-act">游览+午餐<br><span class="money">预算150HKD</span></p>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">12:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">天坛大佛</h3>
+                        <p class="stop-act">参观世界最高户外青铜坐佛<br><span class="money">免费</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>15分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--jade);--cg:var(--jade-glow);">
+                    <div class="stop-time">13:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">宝莲禅寺</h3>
+                        <p class="stop-act">香港重要佛教圣地</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>步行</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>5分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--amber);--cg:var(--amber-glow);">
+                    <div class="stop-time">14:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">东荟城</h3>
+                        <p class="stop-act">奥特莱斯购物<br><span class="money">预算1500HKD</span></p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>公交（S1线）</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>10分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--blue);--cg:var(--blue-glow);">
+                    <div class="stop-time">17:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">香港国际机场</h3>
+                        <p class="stop-act">办理登机手续</p>
+                        <div class="mrow"><span class="mlab">交通方式/费用</span><span>公交（S1线）</span></div>
+                        <div class="mrow"><span class="mlab">交通耗时</span><span>10分钟</span></div>
+                    </div>
+                </article>
+                <article class="stop" style="--c:var(--rose);--cg:var(--rose-glow);">
+                    <div class="stop-time">18:30</div>
+                    <div class="stop-body">
+                        <h3 class="stop-place">机场免税店</h3>
+                        <p class="stop-act">购物、晚餐<br><span class="money">预算500HKD</span></p>
+                    </div>
+                </article>
             </div>
-            
-            <div class="note">
+            <div class="tip">
                 <strong>购物提示：</strong> 东荟城是香港最大的奥特莱斯，品牌折扣店集中，建议预留充足时间<br>
                 <strong>交通提示：</strong> 从东荟城到机场可乘坐S1线巴士（10分钟），非常便捷
             </div>
         </div>
-        
-        <footer>
-            <p>© 2024 中国香港旅游攻略 | 深度文化体验 | 美食购物全指南</p>
-            <p>港岛风情迷人眼，出行购买八达通</p>
-            <p>本站所有内容均来自出行后整理 | 如有侵权电邮 mao.sun@foxmail.com</p>
-        </footer>
     </div>
-    
+
+    <footer>
+        <p>© 2024 中国香港旅游攻略 | 深度文化体验 | 美食购物全指南</p>
+        <span class="neonline">港岛风情迷人眼，出行购买八达通</span>
+        <p>本站所有内容均来自出行后整理 | 如有侵权电邮 mao.sun@foxmail.com</p>
+    </footer>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 香港介绍模态框控制
             const modal = document.getElementById('hkModal');
             const introBtn = document.getElementById('introBtn');
             const closeBtn = document.querySelector('.close-btn');
-            
+
             // 打开模态框
             if (introBtn) {
                 introBtn.addEventListener('click', function() {
@@ -1167,7 +1052,7 @@
                     document.body.style.overflow = 'hidden';
                 });
             }
-            
+
             // 关闭模态框
             if (closeBtn) {
                 closeBtn.addEventListener('click', function() {
@@ -1175,7 +1060,7 @@
                     document.body.style.overflow = '';
                 });
             }
-            
+
             // 点击模态框背景关闭
             window.addEventListener('click', function(e) {
                 if (e.target === modal) {
@@ -1183,35 +1068,31 @@
                     document.body.style.overflow = '';
                 }
             });
-            
+
             // 返回顶部按钮功能
             const backToTopBtn = document.getElementById('backToTop');
-            
-            // 监听滚动事件
+
             window.addEventListener('scroll', function() {
                 backToTopBtn.classList.toggle('show', window.scrollY > 300);
             });
-            
-            // 返回顶部功能
+
             backToTopBtn.addEventListener('click', function() {
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
                 });
             });
-            
-            // 移动端日期导航功能
+
+            // 日期招牌选项卡：点亮哪块，显示哪天
             const dayBtns = document.querySelectorAll('.day-btn');
             const daySections = document.querySelectorAll('.day-section');
-            
+
             if (dayBtns.length && daySections.length) {
                 dayBtns.forEach(btn => {
                     btn.addEventListener('click', function() {
-                        // 更新按钮状态
                         dayBtns.forEach(b => b.classList.remove('active'));
                         this.classList.add('active');
-                        
-                        // 显示对应日期内容
+
                         const day = this.dataset.day;
                         daySections.forEach(section => {
                             section.classList.remove('active');
